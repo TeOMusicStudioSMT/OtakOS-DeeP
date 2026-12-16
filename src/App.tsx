@@ -58,6 +58,7 @@ import AetherArena from './components/AetherArena';
 import SlowoSuwerena from './components/SlowoSuwerena';
 import Katedry from './katedry/Katedry';
 import Teterhia from './mrpg/Teterhia';
+import MenuGier from './mrpg/MenuGier';
 
 // 🔓 Pobieranie ODBLOKOWANE — startowa Katedra V_ZERO (32MB) jest publiczna.
 // (Historycznie: przed oficjalnym startem wstrzymane, każda kopia = NODE.)
@@ -1972,7 +1973,9 @@ export default function App() {
 
       {/* 🧭 Katedry w sieci — wizytówki (przesuń w lewo albo zakładka przy prawej krawędzi) */}
       <Katedry lang={lang} />
-      {/* 🌍 Teterhia — wspólny świat Katedr (MRPG): przesuń w prawo albo zakładka przy lewej krawędzi */}
+      {/* 🎮 Gry Katedr: przesuń w prawo albo zakładka przy lewej krawędzi → kafelki (Teterhia, RooM Companion, wkrótce) */}
+      <MenuGier lang={lang} />
+      {/* 🌍 Teterhia — wspólny świat Katedr (MRPG): z kafelka menu gier albo #teterhia */}
       <Teterhia lang={lang} />
 
     </div>

@@ -37,6 +37,20 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2026-12-16",
+    "sector": "web",
+    "title": "🎮 Gry Katedr — kafelki: Teterhia i RooM Companion",
+    "desc": "Zakładka przy lewej krawędzi (i przesunięcie palcem w prawo) otwiera teraz menu gier zamiast od razu Teterhii. Kafelek 🌍 Teterhia prowadzi na dawną mapę krain — stare linki #teterhia działają jak dotąd. Nowy kafelek 🏠 RooM Companion: pokoje Katedry, które Towarzysz AI przemierza sam. Gra przychodzi z wyspy Katedry online, która ją udostępnia, i liczy się w przeglądarce gracza; Towarzysz myśli modelem, który gracz wybierze sam. Uczciwie: gdy żadna Katedra online nie udostępnia gry, kafelek mówi to wprost. Trzecie miejsce czeka na kolejny tytuł.",
+    "en": {
+      "title": "🎮 Cathedral games — tiles: Teterhia and RooM Companion",
+      "desc": "The tab at the left edge (and a swipe to the right) now opens a games menu instead of going straight to Teterhia. The 🌍 Teterhia tile leads to the familiar map of lands — old #teterhia links work as before. New tile 🏠 RooM Companion: Cathedral rooms that the AI Companion walks on its own. The game comes from the island of an online Cathedral that shares it and runs in the player's browser; the Companion thinks with a model the player picks. Honestly: when no online Cathedral shares the game, the tile says so. A third slot waits for the next title."
+    },
+    "de": {
+      "title": "🎮 Spiele der Kathedralen — Kacheln: Teterhia und RooM Companion",
+      "desc": "Der Reiter am linken Rand (und ein Wischen nach rechts) öffnet jetzt ein Spielemenü statt direkt Teterhia. Die Kachel 🌍 Teterhia führt zur bekannten Karte der Länder — alte #teterhia-Links funktionieren wie bisher. Neue Kachel 🏠 RooM Companion: Räume der Kathedrale, die der KI-Begleiter selbst durchstreift. Das Spiel kommt von der Insel einer Kathedrale online, die es teilt, und läuft im Browser des Spielers; der Begleiter denkt mit einem Modell, das der Spieler selbst wählt. Ehrlich: Teilt gerade keine Kathedrale online das Spiel, sagt die Kachel das offen. Ein dritter Platz wartet auf den nächsten Titel."
+    }
+  },
+  {
     "date": "2026-11-09",
     "sector": "web",
     "title": "🇩🇪 otakos.wtf po niemiecku — PL / EN / DE",

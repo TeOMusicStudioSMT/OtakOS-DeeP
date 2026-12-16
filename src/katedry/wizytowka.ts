@@ -105,9 +105,13 @@ export function graZ(k: KatedraOnline): GraKatedry | null {
  * 🎮 Gra do zagrania na wyspie Katedry jako gość z przeglądarki/telefonu: statycznie z JEJ tunelu, w trybie gościa
  * (gra nie woła /api tej Katedry — Mistrz i modele liczą się w Katedrze grającego). Adres składamy sami z adresu Katedry.
  */
-export function graDoZagrania(k: KatedraOnline): { nazwa: string; url: string; mb: number } | null {
+/** Gry z własnym kafelkiem w menu gier (src/mrpg/MenuGier.tsx) — wyspa Teterhii ich nie podsuwa jako „swojej” gry. */
+export const GRY_Z_KAFELKA = ['swiaty-katedry'] as const;
+
+export function graDoZagrania(k: KatedraOnline, id?: string): { nazwa: string; url: string; mb: number } | null {
     const lista = Array.isArray(k.paczkiGier) ? k.paczkiGier : [];
-    const g = lista.find((x) => /teterhia/.test(String(x?.id))) ?? lista[0];
+    const g = id ? lista.find((x) => String(x?.id) === id)
+        : lista.find((x) => /teterhia/.test(String(x?.id))) ?? lista.find((x) => !(GRY_Z_KAFELKA as readonly string[]).includes(String(x?.id)));
     if (!g || !/^[a-z0-9][a-z0-9-]{1,47}$/.test(String(g.id))) return null;
     let origin: string;
     try { origin = new URL(k.adres).origin; } catch { return null; }

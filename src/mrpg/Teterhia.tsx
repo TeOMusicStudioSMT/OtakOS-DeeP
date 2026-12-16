@@ -85,7 +85,6 @@ export const Teterhia: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
     return () => { zyje = false; clearInterval(t); document.body.style.overflow = stary; window.removeEventListener('keydown', esc); };
   }, [otwarte]);
 
-  const otworz = useCallback(() => { if (!czyTeterhia()) window.location.hash = 'teterhia'; }, []);
   const zamknij = useCallback(() => { history.pushState(null, '', window.location.pathname + window.location.search); setOtwarte(false); }, []);
 
   // Gest strony: przesunięcie palcem w PRAWO otwiera Teterhię (w lewo — Katedry). W otwartej: w lewo wraca.
@@ -96,32 +95,26 @@ export const Teterhia: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
       if (!aktywny) return; aktywny = false;
       const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
       if (Math.abs(dx) <= 90 || Math.abs(dy) >= 60) return;
-      if (!otwarte && dx > 0 && !/^#katedry/.test(window.location.hash) && !gestSwiezy()) { oznaczGest(); otworz(); }
-      else if (otwarte && dx < 0) { oznaczGest(); zamknij(); }
+      // otwarcie gestem w prawo przejęło menu gier (MenuGier.tsx) — tu tylko powrót
+      if (otwarte && dx < 0) { oznaczGest(); zamknij(); }
     };
     document.addEventListener('touchstart', start, { passive: true });
     document.addEventListener('touchend', koniec, { passive: true });
     return () => { document.removeEventListener('touchstart', start); document.removeEventListener('touchend', koniec); };
-  }, [otwarte, otworz, zamknij]);
+  }, [otwarte, zamknij]);
 
   const krainy = useMemo(() => (Array.isArray(lista) ? ulozKrainy(lista) : []), [lista]);
   const zasieg = Math.max(60, ...krainy.map((k) => Math.hypot(k.x, k.y) + k.r + 14));
   const biezaca = krainy.find((k) => k.k.nick === wybrana) ?? null;
   const wybierz = (nick: string | null) => { setWybrana(nick); history.replaceState(null, '', nick ? `#teterhia/${nick}` : '#teterhia'); };
 
-  if (!otwarte) {
-    return (
-      <button onClick={otworz} title={tr(lang, 'Teterhia — wspólny świat Katedr (MRPG)', 'Teterhia — shared world of Cathedrals (MRPG)', 'Teterhia — gemeinsame Welt der Kathedralen (MRPG)')}
-        className="fixed left-0 top-1/2 z-[60] -translate-y-1/2 rounded-r-xl border border-l-0 border-emerald-400/40 bg-[#06140f]/90 px-1.5 py-4 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-200 shadow-lg shadow-emerald-900/30 hover:bg-emerald-900/40 [writing-mode:vertical-rl] rotate-180">
-        {tr(lang, 'Teterhia ›', 'Teterhia ›', 'Teterhia ›')}
-      </button>
-    );
-  }
+  // Zamknięta Teterhia nie ma już własnej zakładki: zakładka przy lewej krawędzi otwiera menu gier, a jej kafelek — #teterhia.
+  if (!otwarte) return null;
 
   return (
     <div className="fixed inset-0 z-[90] flex flex-col bg-[#040807] text-slate-200">
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2 font-mono text-[11px]">
-        <span className="hidden w-24 sm:block" />
+        <a href="#gry" className="shrink-0 text-slate-400 hover:text-white sm:w-24">‹ {tr(lang, 'Gry', 'Games', 'Spiele')}</a>
         <div className="mx-auto text-center">
           <span className="text-emerald-200">🌍 Teterhia</span> <span className="text-slate-500">— {tr(lang, 'wspólny świat Katedr · MRPG', 'shared world of Cathedrals · MRPG', 'gemeinsame Welt der Kathedralen · MRPG')}</span>
         </div>
