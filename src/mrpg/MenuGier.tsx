@@ -6,6 +6,7 @@ import { tr, type Lang } from '../i18n';
  *
  * RooM Companion = gra z wyspy Katedry (decyzja Suwerena: „Wyspa Katedry (paczka)”): Katedra online udostępnia paczkę
  * `swiaty-katedry` (Katedra → Marketplace → 🏝️ Gry), a strona składa adres gry z JEJ tunelu (`graDoZagrania`).
+ * ACH SQUER tak samo, paczka `ach-squer` (samodzielna gra); Katedra bez niej, ale z nowym RooM — strona ACH z paczki RooM.
  * Żadna Katedra jej nie udostępnia = kafelek mówi to wprost, nie udaje przycisku „Graj”.
  */
 import React, { useCallback, useEffect, useState } from 'react';
@@ -13,7 +14,7 @@ import { katedryOnline, graDoZagrania, type KatedraOnline } from '../katedry/wiz
 import { oznaczGest, gestSwiezy } from './Teterhia';
 
 type T3 = [pl: string, en: string, de: string];
-interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string }
+interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string; /** gdy Katedra nie ma `paczka`: ta sama gra z innej paczki */ zapas?: { paczka: string; strona: string } }
 
 /** Lista gier — kolejny tytuł = jeden wpis. `paczka` = id paczki gry Katedr, `hash` = własny widok na stronie. */
 export const GRY: Gra[] = [
@@ -21,7 +22,8 @@ export const GRY: Gra[] = [
     opis: ['Wieczna Saga — wspólny świat Katedr (MRPG). Mapa krain, a na wyspach gra jako gość.', 'Eternal Saga — the shared world of Cathedrals (MRPG). A map of lands; play as a guest on the islands.', 'Ewige Saga — die gemeinsame Welt der Kathedralen (MRPG). Eine Karte der Länder; auf den Inseln als Gast spielen.'] },
   { id: 'room-companion', ikona: '🏠', nazwa: 'RooM Companion', paczka: 'swiaty-katedry', barwa: '38 80%',
     opis: ['Pokoje Katedry i Towarzysz AI, który sam je przemierza — patrzysz, jak myśli, albo grasz razem z nim.', 'Cathedral rooms and an AI Companion that walks them on its own — watch it think, or play alongside it.', 'Räume der Kathedrale und ein KI-Begleiter, der sie selbst durchstreift — sieh ihm beim Denken zu oder spiele mit ihm.'] },
-  { id: 'ach-squer', ikona: '♟️', nazwa: 'ACH SQUER', paczka: 'swiaty-katedry', strona: 'ach-squer.html', barwa: '174 60%',
+  // ♟️ samodzielna gra (repo Ach_Squer, paczka `ach-squer`); Katedra ze starszym RooM — strona ACH z paczki RooM
+  { id: 'ach-squer', ikona: '♟️', nazwa: 'ACH SQUER', paczka: 'ach-squer', zapas: { paczka: 'swiaty-katedry', strona: 'ach-squer.html' }, barwa: '174 60%',
     opis: ['Arena 8×8 Katedry: zagadka, Piec Alchemiczny i Piedestał. Graj z botami, z Towarzyszem AI albo w sali z innymi.', 'The Cathedral’s 8×8 arena: a riddle, the Alchemical Forge and the Pedestal. Play against bots, with the AI Companion, or in a room with others.', 'Die 8×8-Arena der Kathedrale: ein Rätsel, die Alchemistische Esse und der Sockel. Spiele gegen Bots, mit dem KI-Begleiter oder in einem Raum mit anderen.'] },
 ];
 
@@ -83,7 +85,7 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
     );
   }
 
-  const zPaczka = (id: string, strona?: string) => (Array.isArray(lista) ? lista.map((k) => ({ k, g: graDoZagrania(k, id, strona) })).filter((x): x is { k: KatedraOnline; g: NonNullable<ReturnType<typeof graDoZagrania>> } => !!x.g) : []);
+  const zPaczka = (gra: Gra) => (Array.isArray(lista) && gra.paczka ? lista.map((k) => ({ k, g: graDoZagrania(k, gra.paczka, gra.strona) ?? (gra.zapas ? graDoZagrania(k, gra.zapas.paczka, gra.zapas.strona) : null) })).filter((x): x is { k: KatedraOnline; g: NonNullable<ReturnType<typeof graDoZagrania>> } => !!x.g) : []);
 
   return (
     <div className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-[#040807] text-slate-200">
@@ -95,7 +97,7 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
 
       <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3 lg:p-8">
         {GRY.map((g) => {
-          const wyspy = g.paczka ? zPaczka(g.paczka, g.strona) : [];
+          const wyspy = zPaczka(g);
           const otwarta = rozwinieta === g.id;
           return (
             <div key={g.id} className="flex flex-col gap-3 rounded-2xl border p-5 shadow-lg" style={{ borderColor: `hsl(${g.barwa} 55% / 0.45)`, background: `linear-gradient(160deg, hsl(${g.barwa} 18% / 0.55), #05100c 70%)` }}>

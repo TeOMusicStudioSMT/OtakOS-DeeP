@@ -106,9 +106,9 @@ export function graZ(k: KatedraOnline): GraKatedry | null {
  * (gra nie woła /api tej Katedry — Mistrz i modele liczą się w Katedrze grającego). Adres składamy sami z adresu Katedry.
  */
 /** Gry z własnym kafelkiem w menu gier (src/mrpg/MenuGier.tsx) — wyspa Teterhii ich nie podsuwa jako „swojej” gry. */
-export const GRY_Z_KAFELKA = ['swiaty-katedry'] as const;
+export const GRY_Z_KAFELKA = ['swiaty-katedry', 'ach-squer'] as const;
 
-/** `strona` = inny plik HTML tej samej paczki (ACH SQUER: `ach-squer.html` w paczce `swiaty-katedry`). */
+/** `strona` = inny plik HTML tej samej paczki (np. `ach-squer.html` w paczce `swiaty-katedry` — zapas ACH SQUER). */
 export function graDoZagrania(k: KatedraOnline, id?: string, strona = 'index.html'): { nazwa: string; url: string; mb: number } | null {
     if (!/^[a-z0-9][a-z0-9-]{0,47}\.html$/.test(strona)) return null;
     const lista = Array.isArray(k.paczkiGier) ? k.paczkiGier : [];
