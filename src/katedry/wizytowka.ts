@@ -108,7 +108,9 @@ export function graZ(k: KatedraOnline): GraKatedry | null {
 /** Gry z własnym kafelkiem w menu gier (src/mrpg/MenuGier.tsx) — wyspa Teterhii ich nie podsuwa jako „swojej” gry. */
 export const GRY_Z_KAFELKA = ['swiaty-katedry'] as const;
 
-export function graDoZagrania(k: KatedraOnline, id?: string): { nazwa: string; url: string; mb: number } | null {
+/** `strona` = inny plik HTML tej samej paczki (ACH SQUER: `ach-squer.html` w paczce `swiaty-katedry`). */
+export function graDoZagrania(k: KatedraOnline, id?: string, strona = 'index.html'): { nazwa: string; url: string; mb: number } | null {
+    if (!/^[a-z0-9][a-z0-9-]{0,47}\.html$/.test(strona)) return null;
     const lista = Array.isArray(k.paczkiGier) ? k.paczkiGier : [];
     const g = id ? lista.find((x) => String(x?.id) === id)
         : lista.find((x) => /teterhia/.test(String(x?.id))) ?? lista.find((x) => !(GRY_Z_KAFELKA as readonly string[]).includes(String(x?.id)));
@@ -116,7 +118,7 @@ export function graDoZagrania(k: KatedraOnline, id?: string): { nazwa: string; u
     let origin: string;
     try { origin = new URL(k.adres).origin; } catch { return null; }
     if (!origin.startsWith('https://')) return null;
-    return { nazwa: tekst(g.nazwa, 80) || g.id, url: `${origin}/wizytowka/gra/${g.id}/index.html?katedra=${encodeURIComponent(k.nick)}&gosc=1`, mb: Math.round((Number(g.bajtow) || 0) / 1048576) };
+    return { nazwa: tekst(g.nazwa, 80) || g.id, url: `${origin}/wizytowka/gra/${g.id}/${strona}?katedra=${encodeURIComponent(k.nick)}&gosc=1`, mb: Math.round((Number(g.bajtow) || 0) / 1048576) };
 }
 
 export function postacZ(k: KatedraOnline): PostacKatedry | null {

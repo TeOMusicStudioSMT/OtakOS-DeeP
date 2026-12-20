@@ -13,7 +13,7 @@ import { katedryOnline, graDoZagrania, type KatedraOnline } from '../katedry/wiz
 import { oznaczGest, gestSwiezy } from './Teterhia';
 
 type T3 = [pl: string, en: string, de: string];
-interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string }
+interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string }
 
 /** Lista gier — kolejny tytuł = jeden wpis. `paczka` = id paczki gry Katedr, `hash` = własny widok na stronie. */
 export const GRY: Gra[] = [
@@ -21,6 +21,8 @@ export const GRY: Gra[] = [
     opis: ['Wieczna Saga — wspólny świat Katedr (MRPG). Mapa krain, a na wyspach gra jako gość.', 'Eternal Saga — the shared world of Cathedrals (MRPG). A map of lands; play as a guest on the islands.', 'Ewige Saga — die gemeinsame Welt der Kathedralen (MRPG). Eine Karte der Länder; auf den Inseln als Gast spielen.'] },
   { id: 'room-companion', ikona: '🏠', nazwa: 'RooM Companion', paczka: 'swiaty-katedry', barwa: '38 80%',
     opis: ['Pokoje Katedry i Towarzysz AI, który sam je przemierza — patrzysz, jak myśli, albo grasz razem z nim.', 'Cathedral rooms and an AI Companion that walks them on its own — watch it think, or play alongside it.', 'Räume der Kathedrale und ein KI-Begleiter, der sie selbst durchstreift — sieh ihm beim Denken zu oder spiele mit ihm.'] },
+  { id: 'ach-squer', ikona: '♟️', nazwa: 'ACH SQUER', paczka: 'swiaty-katedry', strona: 'ach-squer.html', barwa: '174 60%',
+    opis: ['Arena 8×8 Katedry: zagadka, Piec Alchemiczny i Piedestał. Graj z botami, z Towarzyszem AI albo w sali z innymi.', 'The Cathedral’s 8×8 arena: a riddle, the Alchemical Forge and the Pedestal. Play against bots, with the AI Companion, or in a room with others.', 'Die 8×8-Arena der Kathedrale: ein Rätsel, die Alchemistische Esse und der Sockel. Spiele gegen Bots, mit dem KI-Begleiter oder in einem Raum mit anderen.'] },
 ];
 
 const czyMenu = () => /^#gry(\/|$)/.test(window.location.hash);
@@ -74,14 +76,14 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
   if (!otwarte) {
     if (!widac) return null;
     return (
-      <button onClick={otworz} title={tr(lang, 'Gry Katedr — Teterhia, RooM Companion…', 'Cathedral games — Teterhia, RooM Companion…', 'Spiele der Kathedralen — Teterhia, RooM Companion…')}
+      <button onClick={otworz} title={tr(lang, 'Gry Katedr — Teterhia, RooM Companion, ACH SQUER…', 'Cathedral games — Teterhia, RooM Companion, ACH SQUER…', 'Spiele der Kathedralen — Teterhia, RooM Companion, ACH SQUER…')}
         className="fixed left-0 top-1/2 z-[60] -translate-y-1/2 rounded-r-xl border border-l-0 border-emerald-400/40 bg-[#06140f]/90 px-1.5 py-4 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-200 shadow-lg shadow-emerald-900/30 hover:bg-emerald-900/40 [writing-mode:vertical-rl] rotate-180">
         {tr(lang, 'Gry ›', 'Games ›', 'Spiele ›')}
       </button>
     );
   }
 
-  const zPaczka = (id: string) => (Array.isArray(lista) ? lista.map((k) => ({ k, g: graDoZagrania(k, id) })).filter((x): x is { k: KatedraOnline; g: NonNullable<ReturnType<typeof graDoZagrania>> } => !!x.g) : []);
+  const zPaczka = (id: string, strona?: string) => (Array.isArray(lista) ? lista.map((k) => ({ k, g: graDoZagrania(k, id, strona) })).filter((x): x is { k: KatedraOnline; g: NonNullable<ReturnType<typeof graDoZagrania>> } => !!x.g) : []);
 
   return (
     <div className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-[#040807] text-slate-200">
@@ -93,7 +95,7 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
 
       <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3 lg:p-8">
         {GRY.map((g) => {
-          const wyspy = g.paczka ? zPaczka(g.paczka) : [];
+          const wyspy = g.paczka ? zPaczka(g.paczka, g.strona) : [];
           const otwarta = rozwinieta === g.id;
           return (
             <div key={g.id} className="flex flex-col gap-3 rounded-2xl border p-5 shadow-lg" style={{ borderColor: `hsl(${g.barwa} 55% / 0.45)`, background: `linear-gradient(160deg, hsl(${g.barwa} 18% / 0.55), #05100c 70%)` }}>
