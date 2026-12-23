@@ -37,6 +37,20 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2026-12-23",
+    "sector": "web",
+    "title": "🌫️ TeoQuest: Wyprawa we Mgłę — nowy kafelek w grach",
+    "desc": "Przygoda RPG 3D w przeglądarce: czworo Teogochi idzie przez mgłę do Katedry, zbiera runy i walczy turowo ze Strażnikiem Głazu. Po polsku i po angielsku, postęp zapisuje się w przeglądarce gracza. Gra przychodzi z wyspy Katedry online, która ją udostępnia; gdy żadna tego nie robi, kafelek mówi to wprost. Towarzysz AI prowadzi drużynę tylko we własnej Katedrze gracza.",
+    "en": {
+      "title": "🌫️ TeoQuest: Journey into the Mist — a new game tile",
+      "desc": "A 3D RPG adventure in the browser: four Teogochi walk through the mist to the Cathedral, gather runes and fight the Boulder Guardian in turns. In Polish and English, with progress saved in the player's browser. The game comes from an online Cathedral that shares it; when none does, the tile says so. The AI Companion leads the party only in the player's own Cathedral."
+    },
+    "de": {
+      "title": "🌫️ TeoQuest: Reise in den Nebel — neue Spielkachel",
+      "desc": "Ein 3D-RPG-Abenteuer im Browser: Vier Teogochi ziehen durch den Nebel zur Kathedrale, sammeln Runen und kämpfen rundenweise gegen den Felswächter. Auf Polnisch und Englisch, der Fortschritt wird im Browser gespeichert. Das Spiel kommt von einer Kathedrale, die online ist und es teilt; teilt es keine, sagt die Kachel das offen. Der KI-Begleiter führt die Gruppe nur in der eigenen Kathedrale."
+    }
+  },
+  {
     "date": "2026-12-16",
     "sector": "web",
     "title": "🎮 Gry Katedr — kafelki: Teterhia i RooM Companion",

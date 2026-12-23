@@ -14,7 +14,7 @@ import { katedryOnline, graDoZagrania, type KatedraOnline } from '../katedry/wiz
 import { oznaczGest, gestSwiezy } from './Teterhia';
 
 type T3 = [pl: string, en: string, de: string];
-interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string; /** gdy Katedra nie ma `paczka`: ta sama gra z innej paczki */ zapas?: { paczka: string; strona: string } }
+interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string; /** obrazek z public/ zamiast ikony */ okladka?: string; /** gra zna `?jezyk=en`: goście spoza PL dostają angielski */ angielski?: boolean; /** Towarzysz AI nie gra u gości */ goscBezAI?: boolean; /** gdy Katedra nie ma `paczka`: ta sama gra z innej paczki */ zapas?: { paczka: string; strona: string } }
 
 /** Lista gier — kolejny tytuł = jeden wpis. `paczka` = id paczki gry Katedr, `hash` = własny widok na stronie. */
 export const GRY: Gra[] = [
@@ -25,6 +25,9 @@ export const GRY: Gra[] = [
   // ♟️ samodzielna gra (repo Ach_Squer, paczka `ach-squer`); Katedra ze starszym RooM — strona ACH z paczki RooM
   { id: 'ach-squer', ikona: '♟️', nazwa: 'ACH SQUER', paczka: 'ach-squer', zapas: { paczka: 'swiaty-katedry', strona: 'ach-squer.html' }, barwa: '174 60%',
     opis: ['Arena 8×8 Katedry: zagadka, Piec Alchemiczny i Piedestał. Graj z botami, z Towarzyszem AI albo w sali z innymi.', 'The Cathedral’s 8×8 arena: a riddle, the Alchemical Forge and the Pedestal. Play against bots, with the AI Companion, or in a room with others.', 'Die 8×8-Arena der Kathedrale: ein Rätsel, die Alchemistische Esse und der Sockel. Spiele gegen Bots, mit dem KI-Begleiter oder in einem Raum mit anderen.'] },
+  // 🌫️ drużynowe RPG 3D (paczka `teoquest`); Towarzysz AI działa tylko w Katedrze gracza, gość gra sam albo z AUTO
+  { id: 'teoquest', ikona: '🌫️', nazwa: 'TeoQuest', paczka: 'teoquest', okladka: '/gry/teoquest.jpg', angielski: true, goscBezAI: true, barwa: '222 55%',
+    opis: ['Wyprawa we Mgłę: przygoda RPG 3D. Czworo Teogochi, trzy runy i turowa walka ze Strażnikiem Głazu.', 'Journey into the Mist: a 3D RPG adventure. Four Teogochi, three runes and a turn-based fight with the Boulder Guardian.', 'Reise in den Nebel: ein 3D-RPG-Abenteuer. Vier Teogochi, drei Runen und ein rundenbasierter Kampf gegen den Felswächter.'] },
 ];
 
 const czyMenu = () => /^#gry(\/|$)/.test(window.location.hash);
@@ -78,7 +81,7 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
   if (!otwarte) {
     if (!widac) return null;
     return (
-      <button onClick={otworz} title={tr(lang, 'Gry Katedr — Teterhia, RooM Companion, ACH SQUER…', 'Cathedral games — Teterhia, RooM Companion, ACH SQUER…', 'Spiele der Kathedralen — Teterhia, RooM Companion, ACH SQUER…')}
+      <button onClick={otworz} title={tr(lang, 'Gry Katedr — Teterhia, RooM Companion, ACH SQUER, TeoQuest…', 'Cathedral games — Teterhia, RooM Companion, ACH SQUER, TeoQuest…', 'Spiele der Kathedralen — Teterhia, RooM Companion, ACH SQUER, TeoQuest…')}
         className="fixed left-0 top-1/2 z-[60] -translate-y-1/2 rounded-r-xl border border-l-0 border-emerald-400/40 bg-[#06140f]/90 px-1.5 py-4 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-200 shadow-lg shadow-emerald-900/30 hover:bg-emerald-900/40 [writing-mode:vertical-rl] rotate-180">
         {tr(lang, 'Gry ›', 'Games ›', 'Spiele ›')}
       </button>
@@ -101,7 +104,7 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
           const otwarta = rozwinieta === g.id;
           return (
             <div key={g.id} className="flex flex-col gap-3 rounded-2xl border p-5 shadow-lg" style={{ borderColor: `hsl(${g.barwa} 55% / 0.45)`, background: `linear-gradient(160deg, hsl(${g.barwa} 18% / 0.55), #05100c 70%)` }}>
-              <div className="text-5xl">{g.ikona}</div>
+              {g.okladka ? <img src={g.okladka} alt="" loading="lazy" className="aspect-video w-full rounded-lg object-cover" /> : <div className="text-5xl">{g.ikona}</div>}
               <h3 className="font-mono text-2xl font-black text-white">{g.nazwa}</h3>
               <p className="flex-1 text-sm text-slate-300">{t(g.opis)}</p>
               {g.hash && (
@@ -121,12 +124,12 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
                       {lista === null && <p className="text-slate-400">{tr(lang, 'Rejestr Katedr jest teraz nieosiągalny. Spróbuj za chwilę.', 'The Cathedral registry is unreachable right now. Try again shortly.', 'Das Kathedralen-Register ist gerade nicht erreichbar. Versuche es gleich noch einmal.')}</p>}
                       {Array.isArray(lista) && !wyspy.length && <p className="text-slate-400">{tr(lang, 'Teraz żadna Katedra online nie udostępnia tej gry. Gra przychodzi z wyspy Katedry, więc gdy któraś będzie online, pojawi się tutaj.', 'No online Cathedral is sharing this game right now. The game comes from a Cathedral’s island, so it appears here once one is online.', 'Gerade teilt keine Kathedrale online dieses Spiel. Das Spiel kommt von der Insel einer Kathedrale und erscheint hier, sobald eine online ist.')}</p>}
                       {wyspy.map(({ k, g: gra }) => (
-                        <a key={k.nick} href={gra.url} target="_blank" rel="noopener" className="flex items-center justify-between rounded-lg border border-white/15 px-3 py-2 hover:bg-white/5">
+                        <a key={k.nick} href={g.angielski && lang !== 'pl' ? `${gra.url}&jezyk=en` : gra.url} target="_blank" rel="noopener" className="flex items-center justify-between rounded-lg border border-white/15 px-3 py-2 hover:bg-white/5">
                           <span><b className="font-mono text-white">{k.nick}</b>{k.motto && <span className="text-slate-400"> · „{k.motto}”</span>}</span>
                           <span className="shrink-0 text-amber-200">🎮 {tr(lang, 'Graj', 'Play', 'Spielen')}{gra.mb ? ` · ${gra.mb} MB` : ''}</span>
                         </a>
                       ))}
-                      <p className="text-slate-500">{tr(lang, 'Jako gość, w przeglądarce: gra przychodzi z Katedry jako pliki i liczy się u Ciebie. Towarzysz AI myśli modelem, który wybierzesz w jego panelu (Twoja Katedra po sparowaniu albo Twój klucz) — Katedra gospodarza nie użycza swojego.', 'As a guest, in the browser: the game comes from the Cathedral as files and runs on your device. The AI Companion thinks with the model you pick in its panel (your own Cathedral once paired, or your own key) — the host Cathedral does not lend its own.', 'Als Gast, im Browser: Das Spiel kommt als Dateien aus der Kathedrale und läuft auf deinem Gerät. Der KI-Begleiter denkt mit dem Modell, das du in seinem Panel wählst (deine Kathedrale nach dem Koppeln oder dein eigener Schlüssel) — die Gastgeber-Kathedrale verleiht ihres nicht.')}</p>
+                      <p className="text-slate-500">{g.goscBezAI ? tr(lang, 'Jako gość, w przeglądarce: gra przychodzi z Katedry jako pliki i liczy się u Ciebie, a postęp zapisuje Twoja przeglądarka. Towarzysz AI działa tylko w grze uruchomionej we własnej Katedrze.', 'As a guest, in the browser: the game comes from the Cathedral as files and runs on your device, and your browser saves your progress. The AI Companion works only in the game started in your own Cathedral.', 'Als Gast, im Browser: Das Spiel kommt als Dateien aus der Kathedrale und läuft auf deinem Gerät, dein Browser speichert den Fortschritt. Der KI-Begleiter spielt nur in deiner eigenen Kathedrale.') : tr(lang, 'Jako gość, w przeglądarce: gra przychodzi z Katedry jako pliki i liczy się u Ciebie. Towarzysz AI myśli modelem, który wybierzesz w jego panelu (Twoja Katedra po sparowaniu albo Twój klucz) — Katedra gospodarza nie użycza swojego.', 'As a guest, in the browser: the game comes from the Cathedral as files and runs on your device. The AI Companion thinks with the model you pick in its panel (your own Cathedral once paired, or your own key) — the host Cathedral does not lend its own.', 'Als Gast, im Browser: Das Spiel kommt als Dateien aus der Kathedrale und läuft auf deinem Gerät. Der KI-Begleiter denkt mit dem Modell, das du in seinem Panel wählst (deine Kathedrale nach dem Koppeln oder dein eigener Schlüssel) — die Gastgeber-Kathedrale verleiht ihres nicht.')}</p>
                     </div>
                   )}
                 </>
