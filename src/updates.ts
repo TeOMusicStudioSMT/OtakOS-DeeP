@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-24",
     "sector": "web",
+    "title": "🏴‍☠️ One Jo-Puso na Drzewie Gier",
+    "desc": "Konar One Jo-Puso nie jest już zapowiedzią. Ma dwie gałęzie: Archipelag (24 wyspy pod mgłą) i Stół karciany (trzy rundy z obcą załogą). Gra dostała nowy wygląd: ekran startowy na świcie, żywe morze, stół nad wodą i nowe karty. Gra się jako gość z wyspy Katedry, która jest online. Na razie tylko po polsku.",
+    "en": {
+      "title": "🏴‍☠️ One Jo-Puso on the Tree of Games",
+      "desc": "The One Jo-Puso limb is no longer just an announcement. It has two branches: The Archipelago (24 islands under the mist) and The Card Table (three rounds with a strange crew). The game has a new look: a start screen at dawn, a living sea, a table above the water and new cards. You play as a guest from a Cathedral island that is online. For now the game speaks only Polish."
+    },
+    "de": {
+      "title": "🏴‍☠️ One Jo-Puso am Baum der Spiele",
+      "desc": "Der Ast One Jo-Puso ist keine bloße Ankündigung mehr. Er hat zwei Zweige: Der Archipel (24 Inseln unter dem Nebel) und Der Kartentisch (drei Runden mit einer fremden Mannschaft). Das Spiel sieht neu aus: ein Startbild in der Morgendämmerung, ein lebendiges Meer, ein Tisch über dem Wasser und neue Karten. Gespielt wird als Gast von der Insel einer Kathedrale, die online ist. Das Spiel gibt es vorerst nur auf Polnisch."
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "sector": "web",
     "title": "🌳 Drzewo Gier i Mgławica Katedr",
     "desc": "Menu gier ma teraz dwa poziomy. Drzewo Gier: każda gra to konar, a po kliknięciu wyrastają jej wersje i rozdziały, np. TeoQuest → Polana i Ruiny Katedry, ACH SQUER → Zamek Smoków. Oddalenie (przycisk, kółko albo szczypnięcie) zmienia całe drzewo w jedno światło w Mgławicy, obok innych Katedr. Katedry online z rejestru pojawiają się same, z grami, które udostępniają. Trzy węzły są podpisane jako szablony. Wolne gałęzie czekają na innych twórców, ale nie da się ich jeszcze zająć. Dawne kafelki są pod przyciskiem „Lista” i pokazują się same tam, gdzie nie ma 3D.",
     "en": {

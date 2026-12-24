@@ -244,12 +244,12 @@ test('plan gry z wizytówki: tylko znane pola, liczby w granicach, wiszące zada
     assert.equal(graZWizytowki({ kamienie: 'nie' }), null);
 });
 
-test('paczkiGierZWizytowki: tylko id/nazwa/wersja/rozmiar, złe id odpada, ≤ 5', async () => {
+test('paczkiGierZWizytowki: tylko id/nazwa/wersja/rozmiar, złe id odpada, ≤ 12', async () => {
     const { paczkiGierZWizytowki } = await import('./rejestr.mjs');
     const p = paczkiGierZWizytowki([{ id: 'teterhia-wieczna-saga', nazwa: 'Teterhia', wersja: '2026.10.11.1939', bajtow: 747282559, sciezka: '/etc/passwd' }, { id: '../x' }, { id: 'a', nazwa: 'za krótkie id' }, { id: 'gra-2', wersja: 'zła', bajtow: -5 }]);
     assert.deepEqual(p, [{ id: 'teterhia-wieczna-saga', nazwa: 'Teterhia', wersja: '2026.10.11.1939', bajtow: 747282559 }, { id: 'gra-2', nazwa: 'gra-2', wersja: '', bajtow: 0 }]);
     assert.deepEqual(paczkiGierZWizytowki('nie'), []);
-    assert.equal(paczkiGierZWizytowki(Array.from({ length: 9 }, (_, i) => ({ id: `gra-${i}` }))).length, 5);
+    assert.equal(paczkiGierZWizytowki(Array.from({ length: 20 }, (_, i) => ({ id: `gra-${i}` }))).length, 12);
 });
 
 // 🩰 Turnieje taneczne — występ z oceną policzoną od nowa (wzór = kopia teo-app-hub services/Choreografie.js)

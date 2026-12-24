@@ -261,13 +261,13 @@ export function graZWizytowki(g) {
 
 /**
  * 🏝️ Paczki gier Katedry (wizytówka: `paczkiGier`, TeO_Genesis services/PaczkiGier.js) — co da się zagrać i zainstalować.
- * Tylko id/nazwa/wersja/rozmiar; adres gry składa strona sama: `<adres Katedry>/wizytowka/gra/<id>/` (nic z wizytówki).
+ * ≤ 12 gier (bliźniak limitu w moście: PaczkiGier.publiczne). Tylko id/nazwa/wersja/rozmiar; adres gry składa strona sama: `<adres Katedry>/wizytowka/gra/<id>/` (nic z wizytówki).
  */
 const ID_GRY = /^[a-z0-9][a-z0-9-]{1,47}$/;
 export function paczkiGierZWizytowki(lista) {
     if (!Array.isArray(lista)) return [];
     const tekst = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
-    return lista.slice(0, 5).filter((g) => g && ID_GRY.test(String(g.id ?? ''))).map((g) => ({
+    return lista.slice(0, 12).filter((g) => g && ID_GRY.test(String(g.id ?? ''))).map((g) => ({
         id: g.id, nazwa: tekst(g.nazwa, 80) || g.id, wersja: /^\d{4}\.\d{2}\.\d{2}\.\d{4}$/.test(String(g.wersja)) ? g.wersja : '',
         bajtow: Math.max(0, Math.min(4e9, Math.floor(Number(g.bajtow)) || 0)),
     }));

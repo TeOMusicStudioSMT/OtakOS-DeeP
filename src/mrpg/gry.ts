@@ -9,7 +9,7 @@ import { graDoZagrania, type KatedraOnline } from '../katedry/wizytowka';
 
 export type T3 = [pl: string, en: string, de: string];
 export interface Galaz { id: string; znak: string; nazwa: T3; opis: T3; param?: string; hash?: string }
-export interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string; /** obrazek z public/ zamiast ikony */ okladka?: string; /** gra zna `?jezyk=en`: goście spoza PL dostają angielski */ angielski?: boolean; /** Towarzysz AI nie gra u gości */ goscBezAI?: boolean; /** gdy Katedra nie ma `paczka`: ta sama gra z innej paczki */ zapas?: { paczka: string; strona: string }; galezie: Galaz[]; /** zapowiedź: jeszcze nie ma czego uruchomić */ wkrotce?: boolean }
+export interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string; /** obrazek z public/ zamiast ikony */ okladka?: string; /** gra zna `?jezyk=en`: goście spoza PL dostają angielski */ angielski?: boolean; /** Towarzysz AI nie gra u gości */ goscBezAI?: boolean; /** gra w ogóle nie ma Towarzysza AI */ bezAI?: boolean; /** gdy Katedra nie ma `paczka`: ta sama gra z innej paczki */ zapas?: { paczka: string; strona: string }; galezie: Galaz[]; /** zapowiedź: jeszcze nie ma czego uruchomić */ wkrotce?: boolean }
 
 /** Lista gier — kolejny tytuł = jeden wpis. `paczka` = id paczki gry Katedr, `hash` = własny widok na stronie. */
 export const GRY: Gra[] = [
@@ -40,8 +40,13 @@ export const GRY: Gra[] = [
       { id: 'arena', znak: '♜', param: 'arena=1&gracze=bot&boty=3&bot=sredni&zasady=adventure', nazwa: ['Arena przygody', 'Adventure arena', 'Abenteuerarena'], opis: ['Mecz z trzema botami, bez ustawień.', 'A match against three bots, no setup.', 'Eine Partie gegen drei Bots, ohne Einstellungen.'] },
       { id: 'zamek', znak: '🐉', param: 'arena=1&gracze=bot&boty=3&bot=sredni&zasady=adventure&zamek=1', nazwa: ['Zamek Smoków', 'Dragon Castle', 'Drachenburg'], opis: ['Mgła wojny i zamek na środku. Kto zburzy ostatni mur, wygrywa.', 'Fog of war and a castle in the centre. Whoever breaks the last wall wins.', 'Nebel des Krieges und eine Burg in der Mitte. Wer die letzte Mauer bricht, gewinnt.'] },
     ] },
-  { id: 'one-jo-puso', ikona: '🏴‍☠️', nazwa: 'One Jo-Puso', wkrotce: true, barwa: '344 62%',
-    opis: ['Piraci 0.00G: ocean odkrywany kafel po kaflu. Gra jeszcze powstaje w Katedrze.', 'The 0.00G pirates: an ocean revealed tile by tile. Still being built in the Cathedral.', 'Die 0.00G-Piraten: ein Ozean, Feld für Feld entdeckt. Das Spiel entsteht noch in der Kathedrale.'], galezie: [] },
+  // 🏴‍☠️ żegluga i karty (paczka `one-jo-puso`); gra jest na razie tylko po polsku — opisy EN/DE mówią to wprost
+  { id: 'one-jo-puso', ikona: '🏴‍☠️', nazwa: 'One Jo-Puso', paczka: 'one-jo-puso', okladka: '/gry/one-jo-puso.jpg', bezAI: true, barwa: '344 62%',
+    opis: ['Piraci Latarni: ocean odkrywany kafel po kaflu, wyspy z planszą i kośćmi oraz stół karciany, przy którym starcie zamienia się w ciszę.', 'Pirates of the Lantern: an ocean revealed tile by tile, islands with a dice board, and a card table where a clash turns into silence. For now the game speaks only Polish.', 'Piraten der Laterne: ein Ozean, Feld für Feld entdeckt, Inseln mit Würfelbrett und ein Kartentisch, an dem aus einem Gefecht Stille wird. Das Spiel gibt es vorerst nur auf Polnisch.'],
+    galezie: [
+      { id: 'archipelag', znak: '⛵', param: 'miejsce=morze', nazwa: ['Archipelag', 'The Archipelago', 'Der Archipel'], opis: ['24 wyspy pod mgłą. Za każdą nową dostajesz paczkę kart.', '24 islands under the mist. Every new one brings a pack of cards.', '24 Inseln unter dem Nebel. Jede neue bringt ein Kartenpäckchen.'] },
+      { id: 'stol', znak: '🎴', param: 'miejsce=stol', nazwa: ['Stół karciany', 'The Card Table', 'Der Kartentisch'], opis: ['Trzy rundy z obcą załogą. W nowej wyprawie siadasz do kart od razu po wypłynięciu.', 'Three rounds with a strange crew. On a new voyage you sit down to cards as soon as you set sail.', 'Drei Runden mit einer fremden Mannschaft. Auf einer neuen Fahrt sitzt du gleich nach dem Ablegen am Tisch.'] },
+    ] },
 ];
 
 /** Nick naszej Katedry w rejestrze: jej drzewo to `GRY`. Inne Katedry mają drzewo z gier, które same udostępniają. */
