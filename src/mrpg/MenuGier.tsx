@@ -23,7 +23,7 @@ const umie3D = () => { try { return !!document.createElement('canvas').getContex
 const startowyWidok = (): 'drzewo' | 'lista' => { try { if (localStorage.getItem(WIDOK) === 'lista') return 'lista'; } catch { /* prywatne okno */ } return umie3D() ? 'drzewo' : 'lista'; };
 
 const czyMenu = () => /^#gry(\/|$)/.test(window.location.hash);
-const czyGra = () => /^#(gry|teterhia)(\/|$)/.test(window.location.hash);
+const czyGra = () => /^#(gry|teterhia|biegi)(\/|$)/.test(window.location.hash);
 
 export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => {
   const t = (x: T3) => tr(lang, ...x);
@@ -91,6 +91,7 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2 font-mono text-[11px]">
         <button onClick={zmienWidok} className="shrink-0 text-left text-slate-300 hover:text-white sm:w-24">{widok === 'lista' ? tr(lang, '🌳 Drzewo', '🌳 Tree', '🌳 Baum') : tr(lang, '☰ Lista', '☰ List', '☰ Liste')}</button>
         <div className="mx-auto text-center"><span className="text-emerald-200">🎮 {tr(lang, 'Gry Katedr', 'Cathedral games', 'Spiele der Kathedralen')}</span> <span className="text-slate-500">— otakos.wtf</span></div>
+        <a href="#biegi" className="shrink-0 text-amber-200 hover:text-white">{tr(lang, 'Biegi modeli AI', 'AI Fitness Run', 'KI-Fitnesslauf')}</a>
         <button onClick={zamknij} className="shrink-0 text-right text-slate-400 hover:text-white sm:w-24">otakos.wtf →</button>
       </div>
 

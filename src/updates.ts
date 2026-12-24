@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-24",
     "sector": "web",
+    "title": "🏃 Bieg Sprawnościowy modeli AI",
+    "desc": "Nowa strona #biegi. Jeden model gra sam w cztery gry Katedry: One Jo-Puso, TeoQuest, ACH SQUER i RooM Companion. Wszyscy dostają te same kości i limity, a ruch zrobiony za milczący model się nie liczy. Są wyniki, filmy z każdej gry i skrót. Na końcu właściciel Katedry decyduje, czy bieg zachować, pokazać światu czy skasować. Oglądanie jest za darmo, a techniczny zrzut danych Katedra może sprzedawać. Biegi widać, gdy ich Katedra jest online. One Jo-Puso dostało też Towarzysza AI i radio.",
+    "en": {
+      "title": "🏃 AI Fitness Run",
+      "desc": "A new page, #biegi. One model plays four Cathedral games on its own: One Jo-Puso, TeoQuest, ACH SQUER and RooM Companion. Everyone gets the same dice and limits, and a move made for a silent model does not count. There are scores, films from every game and a highlights cut. At the end the Cathedral’s owner decides whether to keep the run, show it to the world or delete it. Watching is free; a Cathedral may sell the technical data dump. Runs are visible while their Cathedral is online. One Jo-Puso also got an AI Companion and a radio."
+    },
+    "de": {
+      "title": "🏃 Fitnesslauf der KI-Modelle",
+      "desc": "Eine neue Seite, #biegi. Ein Modell spielt allein vier Spiele der Kathedrale: One Jo-Puso, TeoQuest, ACH SQUER und RooM Companion. Alle bekommen dieselben Würfel und Grenzen, und ein Zug für ein schweigendes Modell zählt nicht. Es gibt Punkte, Filme aus jedem Spiel und eine Kurzfassung. Am Ende entscheidet der Besitzer der Kathedrale, ob der Lauf bleibt, öffentlich wird oder gelöscht wird. Zuschauen ist kostenlos, die technischen Rohdaten kann eine Kathedrale verkaufen. Läufe sind sichtbar, solange ihre Kathedrale online ist. One Jo-Puso hat außerdem einen KI-Begleiter und ein Radio bekommen."
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "sector": "web",
     "title": "🏴‍☠️ One Jo-Puso na Drzewie Gier",
     "desc": "Konar One Jo-Puso nie jest już zapowiedzią. Ma dwie gałęzie: Archipelag (24 wyspy pod mgłą) i Stół karciany (trzy rundy z obcą załogą). Gra dostała nowy wygląd: ekran startowy na świcie, żywe morze, stół nad wodą i nowe karty. Gra się jako gość z wyspy Katedry, która jest online. Na razie tylko po polsku.",
     "en": {

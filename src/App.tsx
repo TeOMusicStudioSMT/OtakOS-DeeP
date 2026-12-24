@@ -59,6 +59,7 @@ import SlowoSuwerena from './components/SlowoSuwerena';
 import Katedry from './katedry/Katedry';
 import Teterhia from './mrpg/Teterhia';
 import MenuGier from './mrpg/MenuGier';
+import Biegi from './mrpg/Biegi';
 
 // 🔓 Pobieranie ODBLOKOWANE — startowa Katedra V_ZERO (32MB) jest publiczna.
 // (Historycznie: przed oficjalnym startem wstrzymane, każda kopia = NODE.)
@@ -1975,6 +1976,8 @@ export default function App() {
       <Katedry lang={lang} />
       {/* 🎮 Gry Katedr: przesuń w prawo albo zakładka przy lewej krawędzi → kafelki (Teterhia, RooM Companion, wkrótce) */}
       <MenuGier lang={lang} />
+      {/* 🏃 Bieg Sprawnościowy modeli AI: ranking i filmy z Katedr online (#biegi) */}
+      <Biegi lang={lang} />
       {/* 🌍 Teterhia — wspólny świat Katedr (MRPG): z kafelka menu gier albo #teterhia */}
       <Teterhia lang={lang} />
 

@@ -41,7 +41,7 @@ export const GRY: Gra[] = [
       { id: 'zamek', znak: '🐉', param: 'arena=1&gracze=bot&boty=3&bot=sredni&zasady=adventure&zamek=1', nazwa: ['Zamek Smoków', 'Dragon Castle', 'Drachenburg'], opis: ['Mgła wojny i zamek na środku. Kto zburzy ostatni mur, wygrywa.', 'Fog of war and a castle in the centre. Whoever breaks the last wall wins.', 'Nebel des Krieges und eine Burg in der Mitte. Wer die letzte Mauer bricht, gewinnt.'] },
     ] },
   // 🏴‍☠️ żegluga i karty (paczka `one-jo-puso`); gra jest na razie tylko po polsku — opisy EN/DE mówią to wprost
-  { id: 'one-jo-puso', ikona: '🏴‍☠️', nazwa: 'One Jo-Puso', paczka: 'one-jo-puso', okladka: '/gry/one-jo-puso.jpg', bezAI: true, barwa: '344 62%',
+  { id: 'one-jo-puso', ikona: '🏴‍☠️', nazwa: 'One Jo-Puso', paczka: 'one-jo-puso', okladka: '/gry/one-jo-puso.jpg', goscBezAI: true, barwa: '344 62%',
     opis: ['Piraci Latarni: ocean odkrywany kafel po kaflu, wyspy z planszą i kośćmi oraz stół karciany, przy którym starcie zamienia się w ciszę.', 'Pirates of the Lantern: an ocean revealed tile by tile, islands with a dice board, and a card table where a clash turns into silence. For now the game speaks only Polish.', 'Piraten der Laterne: ein Ozean, Feld für Feld entdeckt, Inseln mit Würfelbrett und ein Kartentisch, an dem aus einem Gefecht Stille wird. Das Spiel gibt es vorerst nur auf Polnisch.'],
     galezie: [
       { id: 'archipelag', znak: '⛵', param: 'miejsce=morze', nazwa: ['Archipelag', 'The Archipelago', 'Der Archipel'], opis: ['24 wyspy pod mgłą. Za każdą nową dostajesz paczkę kart.', '24 islands under the mist. Every new one brings a pack of cards.', '24 Inseln unter dem Nebel. Jede neue bringt ein Kartenpäckchen.'] },
