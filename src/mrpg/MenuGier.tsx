@@ -8,27 +8,19 @@ import { tr, type Lang } from '../i18n';
  * `swiaty-katedry` (Katedra → Marketplace → 🏝️ Gry), a strona składa adres gry z JEJ tunelu (`graDoZagrania`).
  * ACH SQUER tak samo, paczka `ach-squer` (samodzielna gra); Katedra bez niej, ale z nowym RooM — strona ACH z paczki RooM.
  * Żadna Katedra jej nie udostępnia = kafelek mówi to wprost, nie udaje przycisku „Graj”.
+ *
+ * 🌳 Od 2026-12-24 menu otwiera się jako Drzewo Gier z Mgławicą Katedr (DrzewoGier.tsx, three.js dociągany dopiero tutaj);
+ * kafelki zostają jako „Lista”: dla urządzeń bez 3D i dla tych, którzy wolą listę (wybór pamięta przeglądarka).
  */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { katedryOnline, graDoZagrania, type KatedraOnline } from '../katedry/wizytowka';
+import { GRY, type Gra, type T3 } from './gry';
 import { oznaczGest, gestSwiezy } from './Teterhia';
 
-type T3 = [pl: string, en: string, de: string];
-interface Gra { id: string; ikona: string; nazwa: string; opis: T3; barwa: string; paczka?: string; hash?: string; /** plik HTML w paczce (domyślnie index.html) */ strona?: string; /** obrazek z public/ zamiast ikony */ okladka?: string; /** gra zna `?jezyk=en`: goście spoza PL dostają angielski */ angielski?: boolean; /** Towarzysz AI nie gra u gości */ goscBezAI?: boolean; /** gdy Katedra nie ma `paczka`: ta sama gra z innej paczki */ zapas?: { paczka: string; strona: string } }
-
-/** Lista gier — kolejny tytuł = jeden wpis. `paczka` = id paczki gry Katedr, `hash` = własny widok na stronie. */
-export const GRY: Gra[] = [
-  { id: 'teterhia', ikona: '🌍', nazwa: 'Teterhia', hash: 'teterhia', barwa: '152 60%',
-    opis: ['Wieczna Saga — wspólny świat Katedr (MRPG). Mapa krain, a na wyspach gra jako gość.', 'Eternal Saga — the shared world of Cathedrals (MRPG). A map of lands; play as a guest on the islands.', 'Ewige Saga — die gemeinsame Welt der Kathedralen (MRPG). Eine Karte der Länder; auf den Inseln als Gast spielen.'] },
-  { id: 'room-companion', ikona: '🏠', nazwa: 'RooM Companion', paczka: 'swiaty-katedry', barwa: '38 80%',
-    opis: ['Pokoje Katedry i Towarzysz AI, który sam je przemierza — patrzysz, jak myśli, albo grasz razem z nim.', 'Cathedral rooms and an AI Companion that walks them on its own — watch it think, or play alongside it.', 'Räume der Kathedrale und ein KI-Begleiter, der sie selbst durchstreift — sieh ihm beim Denken zu oder spiele mit ihm.'] },
-  // ♟️ samodzielna gra (repo Ach_Squer, paczka `ach-squer`); Katedra ze starszym RooM — strona ACH z paczki RooM
-  { id: 'ach-squer', ikona: '♟️', nazwa: 'ACH SQUER', paczka: 'ach-squer', zapas: { paczka: 'swiaty-katedry', strona: 'ach-squer.html' }, barwa: '174 60%',
-    opis: ['Arena 8×8 Katedry: zagadka, Piec Alchemiczny i Piedestał. Graj z botami, z Towarzyszem AI albo w sali z innymi.', 'The Cathedral’s 8×8 arena: a riddle, the Alchemical Forge and the Pedestal. Play against bots, with the AI Companion, or in a room with others.', 'Die 8×8-Arena der Kathedrale: ein Rätsel, die Alchemistische Esse und der Sockel. Spiele gegen Bots, mit dem KI-Begleiter oder in einem Raum mit anderen.'] },
-  // 🌫️ drużynowe RPG 3D (paczka `teoquest`); Towarzysz AI działa tylko w Katedrze gracza, gość gra sam albo z AUTO
-  { id: 'teoquest', ikona: '🌫️', nazwa: 'TeoQuest', paczka: 'teoquest', okladka: '/gry/teoquest.jpg', angielski: true, goscBezAI: true, barwa: '222 55%',
-    opis: ['Wyprawa we Mgłę: przygoda RPG 3D. Czworo Teogochi, trzy runy i turowa walka ze Strażnikiem Głazu.', 'Journey into the Mist: a 3D RPG adventure. Four Teogochi, three runes and a turn-based fight with the Boulder Guardian.', 'Reise in den Nebel: ein 3D-RPG-Abenteuer. Vier Teogochi, drei Runen und ein rundenbasierter Kampf gegen den Felswächter.'] },
-];
+const DrzewoGier = lazy(() => import('./DrzewoGier'));
+const WIDOK = 'otakos_gry_widok';
+const umie3D = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
+const startowyWidok = (): 'drzewo' | 'lista' => { try { if (localStorage.getItem(WIDOK) === 'lista') return 'lista'; } catch { /* prywatne okno */ } return umie3D() ? 'drzewo' : 'lista'; };
 
 const czyMenu = () => /^#gry(\/|$)/.test(window.location.hash);
 const czyGra = () => /^#(gry|teterhia)(\/|$)/.test(window.location.hash);
@@ -38,6 +30,10 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
   const [otwarte, setOtwarte] = useState(czyMenu);
   const [widac, setWidac] = useState(() => !czyGra());
   const [lista, setLista] = useState<KatedraOnline[] | null | 'laduje'>('laduje');
+  const [widok, setWidok] = useState(startowyWidok);
+  const [brak3D, setBrak3D] = useState(false);
+  const naBrak3D = useCallback(() => { setBrak3D(true); setWidok('lista'); }, []);
+  const zmienWidok = () => setWidok((w) => { const n = w === 'lista' ? 'drzewo' : 'lista'; setBrak3D(false); try { localStorage.setItem(WIDOK, n); } catch { /* bez pamięci */ } return n; });
   const [rozwinieta, setRozwinieta] = useState<string | null>(() => window.location.hash.match(/^#gry\/([a-z0-9-]+)$/)?.[1] ?? null);
 
   useEffect(() => {
@@ -91,15 +87,21 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
   const zPaczka = (gra: Gra) => (Array.isArray(lista) && gra.paczka ? lista.map((k) => ({ k, g: graDoZagrania(k, gra.paczka, gra.strona) ?? (gra.zapas ? graDoZagrania(k, gra.zapas.paczka, gra.zapas.strona) : null) })).filter((x): x is { k: KatedraOnline; g: NonNullable<ReturnType<typeof graDoZagrania>> } => !!x.g) : []);
 
   return (
-    <div className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-[#040807] text-slate-200">
+    <div className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-[#03050f] text-slate-200">
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2 font-mono text-[11px]">
-        <span className="hidden w-24 sm:block" />
+        <button onClick={zmienWidok} className="shrink-0 text-left text-slate-300 hover:text-white sm:w-24">{widok === 'lista' ? tr(lang, '🌳 Drzewo', '🌳 Tree', '🌳 Baum') : tr(lang, '☰ Lista', '☰ List', '☰ Liste')}</button>
         <div className="mx-auto text-center"><span className="text-emerald-200">🎮 {tr(lang, 'Gry Katedr', 'Cathedral games', 'Spiele der Kathedralen')}</span> <span className="text-slate-500">— otakos.wtf</span></div>
         <button onClick={zamknij} className="shrink-0 text-right text-slate-400 hover:text-white sm:w-24">otakos.wtf →</button>
       </div>
 
+      {widok === 'drzewo' ? (
+        <Suspense fallback={<p className="pt-24 text-center text-sm text-slate-400">{tr(lang, 'Drzewo rośnie…', 'The tree is growing…', 'Der Baum wächst…')}</p>}>
+          <DrzewoGier lang={lang} lista={lista} naBrak3D={naBrak3D} />
+        </Suspense>
+      ) : (<>
+      {brak3D && <p className="px-4 pt-4 text-center text-sm text-amber-200">{tr(lang, 'Ta przeglądarka nie pokaże Drzewa w 3D, więc masz listę gier.', 'This browser cannot show the Tree in 3D, so here is the list of games.', 'Dieser Browser kann den Baum nicht in 3D zeigen, daher siehst du die Liste der Spiele.')}</p>}
       <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3 lg:p-8">
-        {GRY.map((g) => {
+        {GRY.filter((g) => !g.wkrotce).map((g) => {
           const wyspy = zPaczka(g);
           const otwarta = rozwinieta === g.id;
           return (
@@ -143,6 +145,7 @@ export const MenuGier: React.FC<{ lang?: Lang }> = ({ lang = 'pl' as Lang }) => 
           <p className="text-xs">{tr(lang, 'Miejsce na kolejny tytuł z Game Studio Katedr.', 'A place for the next title from the Cathedrals’ Game Studio.', 'Platz für den nächsten Titel aus dem Game Studio der Kathedralen.')}</p>
         </div>
       </div>
+      </>)}
     </div>
   );
 };

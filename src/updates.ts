@@ -37,6 +37,20 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2026-12-24",
+    "sector": "web",
+    "title": "🌳 Drzewo Gier i Mgławica Katedr",
+    "desc": "Menu gier ma teraz dwa poziomy. Drzewo Gier: każda gra to konar, a po kliknięciu wyrastają jej wersje i rozdziały, np. TeoQuest → Polana i Ruiny Katedry, ACH SQUER → Zamek Smoków. Oddalenie (przycisk, kółko albo szczypnięcie) zmienia całe drzewo w jedno światło w Mgławicy, obok innych Katedr. Katedry online z rejestru pojawiają się same, z grami, które udostępniają. Trzy węzły są podpisane jako szablony. Wolne gałęzie czekają na innych twórców, ale nie da się ich jeszcze zająć. Dawne kafelki są pod przyciskiem „Lista” i pokazują się same tam, gdzie nie ma 3D.",
+    "en": {
+      "title": "🌳 Tree of Games and Nebula of Cathedrals",
+      "desc": "The games menu now has two levels. Tree of Games: every game is a limb, and a click grows its versions and chapters, such as TeoQuest → The Meadow and Cathedral Ruins, or ACH SQUER → Dragon Castle. Zooming out (button, wheel or pinch) turns the whole tree into a single light in the Nebula, next to other Cathedrals. Online Cathedrals from the registry appear by themselves with the games they share. Three nodes are labelled as templates. Open branches wait for other creators but cannot be claimed yet. The old tiles are under “List” and appear by themselves where 3D is unavailable."
+    },
+    "de": {
+      "title": "🌳 Baum der Spiele und Nebel der Kathedralen",
+      "desc": "Das Spielemenü hat jetzt zwei Ebenen. Baum der Spiele: Jedes Spiel ist ein Ast, und ein Klick lässt seine Versionen und Kapitel wachsen, etwa TeoQuest → Die Lichtung und Ruinen der Kathedrale oder ACH SQUER → Drachenburg. Herauszoomen (Schaltfläche, Mausrad oder Finger) macht aus dem ganzen Baum ein einziges Licht im Nebel, neben anderen Kathedralen. Kathedralen online aus dem Register erscheinen von selbst mit den Spielen, die sie teilen. Drei Knoten sind als Vorlagen gekennzeichnet. Freie Zweige warten auf andere Schaffende, lassen sich aber noch nicht belegen. Die alten Kacheln stehen unter „Liste“ und erscheinen von selbst, wo 3D fehlt."
+    }
+  },
+  {
     "date": "2026-12-23",
     "sector": "web",
     "title": "🌫️ TeoQuest: Wyprawa we Mgłę — nowy kafelek w grach",
