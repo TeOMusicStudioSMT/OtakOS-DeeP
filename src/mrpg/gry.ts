@@ -32,6 +32,7 @@ export const GRY: Gra[] = [
     galezie: [
       { id: 'polana', znak: '🌾', param: 'kraina=polana', nazwa: ['Polana', 'The Meadow', 'Die Lichtung'], opis: ['Początek wyprawy: trzy runy i Strażnik Głazu na moście.', 'Where the journey starts: three runes and the Boulder Guardian on the bridge.', 'Der Anfang der Reise: drei Runen und der Felswächter auf der Brücke.'] },
       { id: 'ruiny', znak: '🔔', param: 'kraina=ruiny', nazwa: ['Ruiny Katedry', 'Cathedral Ruins', 'Ruinen der Kathedrale'], opis: ['Lustra światła, relikty i Dzwonnik na wieży.', 'Mirrors of light, relics and the Bellringer in the tower.', 'Spiegel des Lichts, Relikte und der Glöckner im Turm.'] },
+      { id: 'korzenie', znak: '🌱', param: 'kraina=korzenie', nazwa: ['Korzenie Katedry (Etap 4)', 'Roots of the Cathedral (Stage 4)', 'Wurzeln der Kathedrale (Etappe 4)'], opis: ['Świecąca grota bez ciężaru, trzy Węzły Korzenia i Strażnik Źródła.', 'A glowing cavern without weight, three Root Knots and the Guardian of the Source.', 'Eine leuchtende Grotte ohne Schwere, drei Wurzelknoten und der Hüter der Quelle.'] },
     ] },
   // ♟️ samodzielna gra (repo Ach_Squer, paczka `ach-squer`); Katedra ze starszym RooM — strona ACH z paczki RooM
   { id: 'ach-squer', ikona: '♟️', nazwa: 'ACH SQUER', paczka: 'ach-squer', zapas: { paczka: 'swiaty-katedry', strona: 'ach-squer.html' }, barwa: '174 60%',

@@ -37,6 +37,20 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2026-12-25",
+    "sector": "web",
+    "title": "🌱 TeoQuest: Korzenie Katedry (Etap 4)",
+    "desc": "Na Drzewie Gier wyrosła nowa gałąź. Pod dzwonnicą Ruin leży świecąca grota, w której kamienie wiszą w powietrzu. Trzeba zestroić trzy Węzły Korzenia, przejść Cienie i Tkaczy Mgły i stanąć przed Strażnikiem Źródła, który w połowie walki traci ciężar. Każdy z czterech Teogochi dostał umiejętność finałową, a drużyna może zebrać Komplet Korzenia. Po polsku i angielsku. Można zejść z Ruin albo wejść prosto z gałęzi.",
+    "en": {
+      "title": "🌱 TeoQuest: Roots of the Cathedral (Stage 4)",
+      "desc": "A new branch has grown on the Tree of Games. Beneath the bell tower of the Ruins lies a glowing cavern where stones hang in the air. Tune three Root Knots, get past the Shades and the Mist Weavers, and face the Guardian of the Source, who loses all weight halfway through the fight. Each of the four Teogochi has a final skill, and the party can gather the Root Set. In Polish and English. Descend from the Ruins or enter straight from the branch."
+    },
+    "de": {
+      "title": "🌱 TeoQuest: Wurzeln der Kathedrale (Etappe 4)",
+      "desc": "Am Baum der Spiele ist ein neuer Zweig gewachsen. Unter dem Glockenturm der Ruinen liegt eine leuchtende Grotte, in der Steine in der Luft schweben. Drei Wurzelknoten wollen gestimmt werden, dann warten Schatten, Nebelweber und der Hüter der Quelle, der mitten im Kampf jede Schwere verliert. Jeder der vier Teogochi hat eine finale Fähigkeit, und die Gruppe kann das Wurzel-Set sammeln. Auf Polnisch und Englisch. Der Weg führt durch die Ruinen oder direkt über den Zweig."
+    }
+  },
+  {
     "date": "2026-12-24",
     "sector": "web",
     "title": "🏃 Bieg Sprawnościowy modeli AI",
