@@ -6,7 +6,7 @@ import type { Lang } from '../i18n';
  * Słowa zostają w języku Suwerena (nie tłumaczymy ich). Żywa kreska: jedna klatka drga sama, kilka gra po kolei.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, ChevronDown } from 'lucide-react';
 import { katedryOnline } from '../katedry/wizytowka';
 
 const TEKST = {
@@ -14,20 +14,20 @@ const TEKST = {
         tytul: 'Żywa Księga', wstep: 'Poranne Iskry Suwerenów — kilka słów z przepływu, czasem nagranie znad stołu, a stado TeOgochi dopisuje odpowiedź i maluje obraz.',
         brak: 'Rejestr Katedr nie odpowiada — nie pokażę wpisów, których nie znam.', pusto: 'Żadna Katedra online nie wystawia teraz wpisów Żywej Księgi.',
         przeklad: '', oryginal: '', pokazPrzeklad: '',
-        kronikarz: '📜 Kronikarz stada', paleta: '🎨 Paleta', rysunek: '✒️ żywa kreska', wiecej: 'starsze wpisy', mniej: 'zwiń',
+        kronikarz: '📜 Kronikarz stada', paleta: '🎨 Paleta', rysunek: '✒️ żywa kreska', wiecej: 'starsze wpisy', mniej: 'zwiń', otworz: 'Otwórz księgę', zamknij: 'Zamknij',
         uczciwie: 'Wpisy czytamy prosto z Katedr (ich tunel) — strona niczego nie przechowuje. Odpowiedź i obraz tworzy lokalnie stado TeOgochi tej Katedry; słowa Suwerena są w jego języku.',
     },
     en: {
         tytul: 'Living Book', wstep: 'Morning Sparks of the Sovereigns — a few words from the flow, sometimes a recording from the table, and the TeOgochi herd writes a reply and paints a picture.',
         brak: 'The Cathedral registry is not responding — no made-up entries here.', pusto: 'No Cathedral online publishes Living Book entries right now.',
-        kronikarz: '📜 Herd Chronicler', paleta: '🎨 Palette', rysunek: '✒️ living line', wiecej: 'older entries', mniej: 'collapse',
+        kronikarz: '📜 Herd Chronicler', paleta: '🎨 Palette', rysunek: '✒️ living line', wiecej: 'older entries', mniej: 'collapse', otworz: 'Open the book', zamknij: 'Close',
         uczciwie: 'Entries are read directly from the Cathedrals (their tunnel) — this site stores nothing. The reply, picture and English translation are made locally by that Cathedral’s TeOgochi herd; the original words are one click away.',
         przeklad: '🌍 translated by the herd', oryginal: 'original', pokazPrzeklad: 'translation',
     },
     de: {
         tytul: 'Lebendiges Buch', wstep: 'Morgendliche Funken der Souveräne — ein paar Worte aus dem Fluss, manchmal eine Aufnahme vom Tisch, und die TeOgochi-Herde schreibt eine Antwort und malt ein Bild.',
         brak: 'Das Kathedralen-Register antwortet nicht — wir zeigen keine erfundenen Einträge.', pusto: 'Keine Kathedrale online veröffentlicht gerade Einträge im Lebendigen Buch.',
-        kronikarz: '📜 Chronist der Herde', paleta: '🎨 Palette', rysunek: '✒️ lebendige Linie', wiecej: 'ältere Einträge', mniej: 'einklappen',
+        kronikarz: '📜 Chronist der Herde', paleta: '🎨 Palette', rysunek: '✒️ lebendige Linie', wiecej: 'ältere Einträge', mniej: 'einklappen', otworz: 'Buch öffnen', zamknij: 'Schließen',
         uczciwie: 'Die Einträge lesen wir direkt aus den Kathedralen (ihr Tunnel) — diese Seite speichert nichts. Antwort, Bild und englische Übersetzung erstellt lokal die TeOgochi-Herde dieser Kathedrale; auf Deutsch zeigen wir die englische Übersetzung, das Original ist einen Klick entfernt.',
         przeklad: '🌍 von der Herde übersetzt (EN)', oryginal: 'Original', pokazPrzeklad: 'Übersetzung',
     },
@@ -40,6 +40,7 @@ interface WpisKsiegi {
     rysunki: { id: string; tytul: string | null; klatki: Kreska[][] }[];
 }
 
+const PAMIEC = 'otakos_zywa_ksiega_otwarta';
 const KOLOR = /^#[0-9a-f]{6}$/i;
 const sciezka = (x: unknown) => (typeof x === 'string' && /^\/wizytowka\/ksiega\/k-\d{8}-[0-9a-f]{6}\/(zdjecie\.jpg|ilustracja\.png|nagranie\.mp4)(\?v=[\w%.:-]*)?$/.test(x) ? x : null);
 /** Wpis z cudzej Katedry — tylko pola, które znamy, adresy plików tylko z jej własnego tunelu. */
@@ -94,6 +95,9 @@ export const ZywaKsiegaKatedr: React.FC<{ lang: Lang; kawaii?: boolean }> = ({ l
     const t = TEKST[lang];
     const [wpisy, setWpisy] = useState<WpisKsiegi[] | null | undefined>(undefined);
     const [wszystkie, setWszystkie] = useState(false);
+    // 📕 Księga leży zamknięta: jeden wiersz z ostatnim wpisem. Otwarcie pamięta przeglądarka gościa.
+    const [otwarta, setOtwarta] = useState(() => { try { return localStorage.getItem(PAMIEC) === '1'; } catch { return false; } });
+    const przelacz = () => setOtwarta((o) => { try { localStorage.setItem(PAMIEC, o ? '0' : '1'); } catch { /* bez pamięci */ } return !o; });
     // 🌍 w EN pokazujemy przekład stada; klik = oryginał (pamięć per wpis)
     const [oryginaly, setOryginaly] = useState<Record<string, boolean>>({});
     useEffect(() => {
@@ -119,12 +123,16 @@ export const ZywaKsiegaKatedr: React.FC<{ lang: Lang; kawaii?: boolean }> = ({ l
     const data = (k: string) => { try { return new Date(k).toLocaleString(lang === 'pl' ? 'pl-PL' : lang === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeStyle: 'short' }); } catch { return k; } };
 
     return (
-        <div className="w-full mt-6 p-6 bg-[#040407] border border-zinc-800/80 rounded-xl max-w-5xl text-left font-mono">
-            <div className="flex items-center gap-2">
-                <BookOpen className={`h-4 w-4 ${akcent}`} />
-                <span className="text-[10px] tracking-widest text-zinc-500 uppercase font-bold">📖 {t.tytul}</span>
-                {wpisy && <span className="ml-auto text-[10px] text-zinc-500">{wpisy.length}</span>}
-            </div>
+        <div className={`w-full mt-6 bg-[#040407] border border-zinc-800/80 rounded-xl max-w-5xl text-left font-mono ${otwarta ? 'p-6' : 'px-6 py-3'}`}>
+            <button type="button" onClick={przelacz} aria-expanded={otwarta} aria-controls="zywa-ksiega" className="group flex w-full items-center gap-2 text-left">
+                <BookOpen className={`h-4 w-4 shrink-0 ${akcent}`} />
+                <span className="shrink-0 text-[10px] tracking-widest text-zinc-500 uppercase font-bold">📖 {t.tytul}</span>
+                {!otwarta && wpisy?.[0] && <span className="min-w-0 truncate text-[11px] text-zinc-400 font-sans">{wpisy[0].nick}, {data(wpisy[0].kiedy)}</span>}
+                {!!wpisy?.length && <span className="ml-auto shrink-0 text-[10px] text-zinc-500">{wpisy.length}</span>}
+                <span className={`shrink-0 text-[11px] font-sans group-hover:underline ${akcent} ${wpisy?.length ? 'ml-2' : 'ml-auto'}`}>{otwarta ? t.zamknij : t.otworz}</span>
+                <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${akcent} ${otwarta ? 'rotate-180' : ''}`} />
+            </button>
+            {otwarta && <div id="zywa-ksiega">
             <p className="mt-2 text-[11px] text-zinc-400 font-sans">{t.wstep}</p>
             {wpisy === null && <p className="mt-3 text-[11px] text-amber-300/80 font-sans">{t.brak}</p>}
             {wpisy && wpisy.length === 0 && <p className="mt-3 text-[11px] text-zinc-500 font-sans">{t.pusto}</p>}
@@ -159,6 +167,7 @@ export const ZywaKsiegaKatedr: React.FC<{ lang: Lang; kawaii?: boolean }> = ({ l
             </div>
             {(wpisy?.length ?? 0) > 3 && <button onClick={() => setWszystkie(!wszystkie)} className={`mt-3 text-[11px] ${akcent} hover:underline font-sans`}>{wszystkie ? t.mniej : `${t.wiecej} (${wpisy!.length - 3})`}</button>}
             <p className="mt-3 text-[10px] text-zinc-600 font-sans">{t.uczciwie}</p>
+            </div>}
         </div>
     );
 };
