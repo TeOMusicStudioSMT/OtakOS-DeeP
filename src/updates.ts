@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-25",
     "sector": "web",
+    "title": "🔔 TeoQuest: Kryształowa Grań (Etap 5)",
+    "desc": "Dom Krzemika jest otwarty. Krzemik uderza w geodę, a światło biegnie nad przepaść i wraca; gdzie spotkają się dwa echa, wyrasta kryształowy most. Wrogowie noszą skorupy, które pękają od właściwego ruchu, a na Szczycie Matka Geod staje w trzech osobach i tylko jedna rzuca cień. Do tego cztery relikty, Komplet Grani i przebudzona umiejętność Krzemika.",
+    "en": {
+      "title": "🔔 TeoQuest: The Crystal Ridge (Stage 5)",
+      "desc": "Flintling’s home is open. Flintling strikes a geode and light runs out over the chasm and back; where two echoes meet, a crystal bridge grows. Enemies wear shells that crack under the right move, and on the Summit the Mother of Geodes stands threefold while only one casts a shadow. Also: four relics, the Ridge Set and Flintling’s awakened skill."
+    },
+    "de": {
+      "title": "🔔 TeoQuest: Der Kristallgrat (Etappe 5)",
+      "desc": "Krzemiks Heimat ist offen. Krzemik schlägt eine Geode an, das Licht läuft über den Abgrund und zurück; wo sich zwei Echos treffen, wächst eine Kristallbrücke. Gegner tragen Schalen, die nur beim richtigen Zug brechen, und auf dem Gipfel steht die Mutter der Geoden dreifach da, doch nur eine wirft einen Schatten. Dazu vier Relikte, das Grat-Set und Krzemiks erwachte Fähigkeit."
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "sector": "web",
     "title": "🌱 TeoQuest: Korzenie Katedry (Etap 4)",
     "desc": "Na Drzewie Gier wyrosła nowa gałąź. Pod dzwonnicą Ruin leży świecąca grota, w której kamienie wiszą w powietrzu. Trzeba zestroić trzy Węzły Korzenia, przejść Cienie i Tkaczy Mgły i stanąć przed Strażnikiem Źródła, który w połowie walki traci ciężar. Każdy z czterech Teogochi dostał umiejętność finałową, a drużyna może zebrać Komplet Korzenia. Po polsku i angielsku. Można zejść z Ruin albo wejść prosto z gałęzi.",
     "en": {
