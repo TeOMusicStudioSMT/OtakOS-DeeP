@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "🎁 TeoQuest: łupy, nowe stworki i Mgła Wraca",
+    "desc": "Uwolnione wyspy mają po co wzywać z powrotem. Mgła Wraca na nie na poziomach od 1 do 10, z innymi zasadami, a z wrogów wypadają talizmany, które widać przy postaci, materiały do ulepszeń i czasem GRV. Bossowie skrywają cztery nowe stworki do grania: Kamyka, Szept, Mgiełkę i Kota Tancerza, każdego z własnymi ruchami. Drzewko umiejętności urosło do 18 węzłów na stworka. Kolejne talizmany może projektować Stado Katedry, a o każdym decyduje Suweren.",
+    "en": {
+      "title": "🎁 TeoQuest: loot, new creatures and The Mist Returns",
+      "desc": "The islands you freed now have a reason to call you back. The Mist Returns to them on levels 1 to 10, each time with different rules, and enemies drop talismans you can see beside your hero, upgrade materials and sometimes GRV. Bosses hide four new playable creatures: Pebbleling, Whisper, Mistling and the Dancing Cat, each with its own moves. The skill tree has grown to 18 nodes per creature. The Cathedral’s Flock can design more talismans, and the Sovereign decides on every one."
+    },
+    "de": {
+      "title": "🎁 TeoQuest: Beute, neue Wesen und Der Nebel kehrt zurück",
+      "desc": "Die befreiten Inseln haben jetzt einen Grund, euch zurückzurufen. Der Nebel kehrt auf den Stufen 1 bis 10 zurück, jedes Mal mit anderen Regeln, und Gegner lassen Talismane fallen, die man neben der Figur sieht, dazu Material für Verbesserungen und manchmal GRV. Bosse verbergen vier neue spielbare Wesen: Kamyk, Szept, Mgiełka und die Tanzende Katze, jedes mit eigenen Zügen. Der Fähigkeitenbaum ist auf 18 Knoten pro Wesen gewachsen. Weitere Talismane kann der Schwarm der Kathedrale entwerfen, und über jeden entscheidet der Souverän."
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "🕸️ TeoQuest: Serce Mgły (Etap 9, finał)",
     "desc": "Wyprawę we Mgłę można dziś przejść do końca. Cztery sale oddają po jednej nici, a przy Krośnie trzeba spleść wszystkie w jednej chwili. Prządka Mgieł walczy zasadami czterech wysp, w kolejności, w jakiej je uwalnialiście, więc finał jest u każdego trochę inny. Nie trzeba jej zabijać: ostatni ruch należy do całej czwórki. Potem z Mapy Wysp znika mgła, a po Polanie można pospacerować bez walk.",
     "en": { "title": "🕸️ TeoQuest: The Heart of the Mist (Stage 9, finale)", "desc": "The Journey into the Mist can now be played to its end. Four halls each give up a thread, and at the Loom all of them must be woven in a single moment. The Mist Spinner fights by the rules of the four islands, in the order you freed them, so everyone’s finale is a little different. She does not have to die: the last move belongs to all four Teogochi. Then the mist leaves the Map of the Isles, and you can walk the Meadow with no battles." },
