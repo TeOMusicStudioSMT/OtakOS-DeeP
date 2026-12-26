@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "🌙 TeoQuest: Zatoka Dwóch Księżyców (Etap 6)",
+    "desc": "Dom Księżycaka jest otwarty. Morze słucha tu księżyców: Księżycak strzela w kamienne sierpy, księżyc odchodzi, a odpływ odsłania drogę po dnie albo przypływ unosi łódź. W walce co dwie rundy pełnia zmienia się w nów: raz mocniejsze są ciosy, raz leczenie i osłony. Lunatyka lepiej nie budzić, a Pani Przypływu zabiera wodą karty z panelu, dopóki drużyna nie wezwie nowiu. Do tego cztery relikty, Komplet Zatoki i przebudzona umiejętność Księżycaka.",
+    "en": {
+      "title": "🌙 TeoQuest: Bay of Two Moons (Stage 6)",
+      "desc": "Moonling’s home is open. Here the sea obeys the moons: Moonling shoots the stone crescents, a moon moves away, and the ebb bares a path across the seabed or the tide lifts a boat. In battle the full moon turns new every two rounds: first blows are stronger, then healing and shields. The Sleepwalker is best left asleep, and the Lady of the Tide floods cards on your panel until the party calls the new moon. Also: four relics, the Bay Set and Moonling’s awakened skill."
+    },
+    "de": {
+      "title": "🌙 TeoQuest: Bucht der zwei Monde (Etappe 6)",
+      "desc": "Księżycaks Heimat ist offen. Hier gehorcht das Meer den Monden: Księżycak schießt auf steinerne Sicheln, ein Mond zieht weiter, und die Ebbe legt einen Weg über den Grund frei oder die Flut hebt ein Boot. Im Kampf wechseln Vollmond und Neumond alle zwei Runden: mal sind Schläge stärker, mal Heilung und Schilde. Den Schlafwandler weckt man besser nicht, und die Herrin der Flut überspült Karten im Menü, bis die Gruppe den Neumond ruft. Dazu vier Relikte, das Bucht-Set und Księżycaks erwachte Fähigkeit."
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "🫧 TeoQuest: Perłowa Rafa (Etap 7)",
     "desc": "Dom Morzyka jest otwarty. Pod wodą nie ma mostów: Morzyk obraca muszle, a prąd niesie drużynę tam, gdzie one patrzą. Przez Ciemny Kanał prowadzi światło perły, w walce cała drużyna ma jeden wspólny oddech, a Wieloryba z Mgły nie trzeba pokonać, tylko ukoić. Do tego cztery relikty, Komplet Rafy i przebudzona umiejętność Morzyka.",
     "en": {
