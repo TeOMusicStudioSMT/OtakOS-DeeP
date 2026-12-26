@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "📚 TeoQuest: każda kraina dostaje swój serial",
+    "desc": "Kino TeoQuest wchodzi do środka gry. Najpierw krótki film opowiada, jak zasnęła kraina, potem jest walka, odcinek, następna walka i następny odcinek. Pierwszy film, „Nikt go nie odwołał”, mówi, dlaczego na moście Polany ktoś stoi do dziś. Dalsze piszą TeOgochi i muszą trzymać się wspólnej historii, a Joanna komponuje do każdego osobną muzykę. Wszystko po polsku i po angielsku, a każdy odcinek można pominąć.",
+    "en": {
+      "title": "📚 TeoQuest: every land gets its own series",
+      "desc": "The TeoQuest Cinema moves inside the game. First a short film tells how the land fell asleep, then comes a battle, an episode, another battle and another episode. The first film, “Nobody Told Him to Stop”, explains why someone still stands on the Meadow’s bridge. The TeOgochi write the rest and have to keep to one shared story, while Joanna composes separate music for each one. All in Polish and English, and every episode can be skipped."
+    },
+    "de": {
+      "title": "📚 TeoQuest: Jedes Land bekommt seine eigene Serie",
+      "desc": "Das TeoQuest-Kino zieht ins Spiel ein. Zuerst erzählt ein kurzer Film, wie das Land eingeschlafen ist, dann folgen ein Kampf, eine Folge, der nächste Kampf und die nächste Folge. Der erste Film, „Niemand hat ihn abberufen“, erklärt, warum auf der Brücke der Lichtung bis heute jemand steht. Die weiteren schreiben die TeOgochi, die sich an eine gemeinsame Geschichte halten müssen, und Joanna komponiert zu jeder eine eigene Musik. Gesprochen wird auf Polnisch und Englisch, und jede Folge lässt sich überspringen."
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "🐚 TeoQuest: Kino, w którym odcinki pisze Stado",
     "desc": "Na ekranie tytułowym TeoQuest jest teraz Kino. Do „Kto zgasił polanę?” dołączył odcinek „Muszla, która kłamie”, nakręcony na Perłowej Rafie. Kolejne piszą TeOgochi z lokalnych modeli: podają, kto mówi, gdzie i co, od razu po polsku i po angielsku, a kamerę, światło i dźwięk układa silnik gry. O tym, co trafi do Kina, decyduje Suweren.",
     "en": {
