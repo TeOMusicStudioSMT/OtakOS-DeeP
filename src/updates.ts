@@ -39,6 +39,14 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "🎻 TeoQuest: Dolina Dźwięków",
+    "desc": "Kraina muzyki, otwarta od pierwszej minuty gry. 55 dźwięków ma tu swoje kamienie, a przy każdym stoi zdanie, do czego jest i kiedy gra. Można zmienić ton, dodać warstwy, nagrać własny głos albo ułożyć motyw na wędrówkę, walkę i strażnika wyspy. Wszystko liczy przeglądarka gracza, a pakiet da się zapisać do pliku. Stworki i drużyna dostały też pierwsze własne głosy.",
+    "en": { "title": "🎻 TeoQuest: the Valley of Sounds", "desc": "A land of music, open from the first minute of the game. 55 sounds have their stones here, each with a line saying what it is for and when it plays. Change the pitch, add layers, record your own voice or compose a theme for wandering, battle and the isle guardian. It all runs in the player’s browser, and the pack can be saved to a file. The creatures and the party also have their first voices of their own." },
+    "de": { "title": "🎻 TeoQuest: das Tal der Klänge", "desc": "Ein Land der Musik, offen ab der ersten Spielminute. 55 Klänge haben hier ihre Steine, jeder mit einem Satz, wofür er da ist und wann er erklingt. Ändere die Tonhöhe, füge Schichten hinzu, nimm deine eigene Stimme auf oder komponiere ein Thema für Wanderung, Kampf und Inselwächter. Alles läuft im Browser des Spielers, und das Paket lässt sich als Datei speichern. Auch die Wesen und die Gruppe haben jetzt ihre ersten eigenen Stimmen." }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "⏳ TeoQuest: Stojące Piaski (Etap 8)",
     "desc": "Dom Klepsydraka jest otwarty. Ktoś zatrzymał tu południe, a czas płynie tylko tam, gdzie idzie drużyna. Klepsydrak pamięta ostatnie osiem sekund marszu i zostawia złoty ślad, który trzyma drugą płytę albo bramę. W walce raz na rundę można zamienić dwie sąsiednie tury. Chwilołapy kradną tury, Piaskowy Zegar cofa rany swoich, a Zegarmistrz Południa ma trzy wskazówki i trzy ruchy. Nowość na wszystkich wyspach: kto prowadzi, ten daje drużynie własny dar, a u siebie w domu podwójny.",
     "en": {
