@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "⏳ TeoQuest: Stojące Piaski (Etap 8)",
+    "desc": "Dom Klepsydraka jest otwarty. Ktoś zatrzymał tu południe, a czas płynie tylko tam, gdzie idzie drużyna. Klepsydrak pamięta ostatnie osiem sekund marszu i zostawia złoty ślad, który trzyma drugą płytę albo bramę. W walce raz na rundę można zamienić dwie sąsiednie tury. Chwilołapy kradną tury, Piaskowy Zegar cofa rany swoich, a Zegarmistrz Południa ma trzy wskazówki i trzy ruchy. Nowość na wszystkich wyspach: kto prowadzi, ten daje drużynie własny dar, a u siebie w domu podwójny.",
+    "en": {
+      "title": "⏳ TeoQuest: The Standing Sands (Stage 8)",
+      "desc": "Hourglassling’s home is open. Someone has stopped the noon here, and time flows only where the party walks. Hourglassling remembers the last eight seconds of the march and leaves a golden trace that holds a second plate or a gate. In battle you may swap two neighboring turns once a round. Momentthieves steal turns, the Sand Clock undoes the wounds of its side, and the Clockmaker of Noon has three hands and three moves. New on every isle: whoever leads gives the party a gift of their own, doubled at home."
+    },
+    "de": {
+      "title": "⏳ TeoQuest: Stehender Sand (Etappe 8)",
+      "desc": "Klepsydraks Heimat ist offen. Jemand hat hier den Mittag angehalten, und die Zeit fließt nur dort, wo die Gruppe geht. Klepsydrak erinnert sich an die letzten acht Sekunden des Marsches und hinterlässt eine goldene Spur, die eine zweite Platte oder ein Tor hält. Im Kampf darf man einmal pro Runde zwei benachbarte Züge tauschen. Momentdiebe stehlen Züge, die Sanduhr macht die Wunden ihrer Seite rückgängig, und der Uhrmacher des Mittags hat drei Zeiger und drei Züge. Neu auf allen Inseln: Wer vorangeht, gibt der Gruppe eine eigene Gabe, in der Heimat doppelt."
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "🌙 TeoQuest: Zatoka Dwóch Księżyców (Etap 6)",
     "desc": "Dom Księżycaka jest otwarty. Morze słucha tu księżyców: Księżycak strzela w kamienne sierpy, księżyc odchodzi, a odpływ odsłania drogę po dnie albo przypływ unosi łódź. W walce co dwie rundy pełnia zmienia się w nów: raz mocniejsze są ciosy, raz leczenie i osłony. Lunatyka lepiej nie budzić, a Pani Przypływu zabiera wodą karty z panelu, dopóki drużyna nie wezwie nowiu. Do tego cztery relikty, Komplet Zatoki i przebudzona umiejętność Księżycaka.",
     "en": {
