@@ -37,6 +37,20 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2026-12-26",
+    "sector": "web",
+    "title": "🫧 TeoQuest: Perłowa Rafa (Etap 7)",
+    "desc": "Dom Morzyka jest otwarty. Pod wodą nie ma mostów: Morzyk obraca muszle, a prąd niesie drużynę tam, gdzie one patrzą. Przez Ciemny Kanał prowadzi światło perły, w walce cała drużyna ma jeden wspólny oddech, a Wieloryba z Mgły nie trzeba pokonać, tylko ukoić. Do tego cztery relikty, Komplet Rafy i przebudzona umiejętność Morzyka.",
+    "en": {
+      "title": "🫧 TeoQuest: The Pearl Reef (Stage 7)",
+      "desc": "Tideling’s home is open. There are no bridges under water: Tideling turns the shells and a current carries the party wherever they face. A pearl lights the way through the Dark Channel, in battle the whole party shares one breath, and the Whale of Mist is not to be beaten but soothed. Also: four relics, the Reef Set and Tideling’s awakened skill."
+    },
+    "de": {
+      "title": "🫧 TeoQuest: Das Perlenriff (Etappe 7)",
+      "desc": "Morzyks Heimat ist offen. Unter Wasser gibt es keine Brücken: Morzyk dreht die Muscheln, und die Strömung trägt die Gruppe dorthin, wohin sie zeigen. Durch den Dunklen Kanal führt das Licht einer Perle, im Kampf teilt die ganze Gruppe einen Atem, und der Wal aus Nebel will nicht besiegt, sondern getröstet werden. Dazu vier Relikte, das Riff-Set und Morzyks erwachte Fähigkeit."
+    }
+  },
+  {
     "date": "2026-12-25",
     "sector": "web",
     "title": "🔔 TeoQuest: Kryształowa Grań (Etap 5)",
