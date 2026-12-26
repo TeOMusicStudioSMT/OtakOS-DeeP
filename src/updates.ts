@@ -39,6 +39,14 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "🕸️ TeoQuest: Serce Mgły (Etap 9, finał)",
+    "desc": "Wyprawę we Mgłę można dziś przejść do końca. Cztery sale oddają po jednej nici, a przy Krośnie trzeba spleść wszystkie w jednej chwili. Prządka Mgieł walczy zasadami czterech wysp, w kolejności, w jakiej je uwalnialiście, więc finał jest u każdego trochę inny. Nie trzeba jej zabijać: ostatni ruch należy do całej czwórki. Potem z Mapy Wysp znika mgła, a po Polanie można pospacerować bez walk.",
+    "en": { "title": "🕸️ TeoQuest: The Heart of the Mist (Stage 9, finale)", "desc": "The Journey into the Mist can now be played to its end. Four halls each give up a thread, and at the Loom all of them must be woven in a single moment. The Mist Spinner fights by the rules of the four islands, in the order you freed them, so everyone’s finale is a little different. She does not have to die: the last move belongs to all four Teogochi. Then the mist leaves the Map of the Isles, and you can walk the Meadow with no battles." },
+    "de": { "title": "🕸️ TeoQuest: Das Herz des Nebels (Etappe 9, Finale)", "desc": "Die Reise in den Nebel lässt sich jetzt bis zum Ende spielen. Vier Säle geben je einen Faden her, und am Webstuhl müssen alle in einem einzigen Augenblick verflochten werden. Die Nebelspinnerin kämpft nach den Regeln der vier Inseln, in der Reihenfolge, in der ihr sie befreit habt, also ist das Finale bei jedem ein wenig anders. Sterben muss sie nicht: Der letzte Zug gehört allen vier Teogochi. Danach verschwindet der Nebel von der Inselkarte, und auf der Lichtung kann man ohne Kämpfe spazieren gehen." }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "🎻 TeoQuest: Dolina Dźwięków",
     "desc": "Kraina muzyki, otwarta od pierwszej minuty gry. 55 dźwięków ma tu swoje kamienie, a przy każdym stoi zdanie, do czego jest i kiedy gra. Można zmienić ton, dodać warstwy, nagrać własny głos albo ułożyć motyw na wędrówkę, walkę i strażnika wyspy. Wszystko liczy przeglądarka gracza, a pakiet da się zapisać do pliku. Stworki i drużyna dostały też pierwsze własne głosy.",
     "en": { "title": "🎻 TeoQuest: the Valley of Sounds", "desc": "A land of music, open from the first minute of the game. 55 sounds have their stones here, each with a line saying what it is for and when it plays. Change the pitch, add layers, record your own voice or compose a theme for wandering, battle and the isle guardian. It all runs in the player’s browser, and the pack can be saved to a file. The creatures and the party also have their first voices of their own." },
