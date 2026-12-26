@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "🎬 TeoQuest: tryb kinowy i odcinek „Kto zgasił polanę?”",
+    "desc": "TeoQuest ma swoje kino. Czterdzieści trzy sekundy gra sam silnik gry: ta sama polana, ta sama mgła i głosy z Doliny Dźwięków. Pogodny poranek gaśnie, a czwórka Teogochi idzie sprawdzić, kto oddycha przy moście. Po ostatniej klatce wystarczy jeden przycisk i gracie w tej samej krainie. Odcinek jest po polsku i po angielsku, działa też na telefonie, a we własnej Katedrze można go zapisać jako wideo, poziome albo pionowe.",
+    "en": {
+      "title": "🎬 TeoQuest: cinema mode and the episode “Who put out the meadow?”",
+      "desc": "TeoQuest has its own cinema. For forty-three seconds the game engine itself performs: the same meadow, the same mist and the voices from the Valley of Sounds. A sunny morning goes dark, and the four Teogochi set out to find who is breathing by the bridge. After the last frame, one button drops you into that very land. The episode comes in Polish and English, works on a phone, and in your own Cathedral you can save it as a video, horizontal or vertical."
+    },
+    "de": {
+      "title": "🎬 TeoQuest: Kinomodus und die Folge „Wer hat die Lichtung ausgemacht?“",
+      "desc": "TeoQuest hat sein eigenes Kino. Dreiundvierzig Sekunden lang spielt die Spiel-Engine selbst: dieselbe Lichtung, derselbe Nebel und die Stimmen aus dem Tal der Klänge. Ein sonniger Morgen erlischt, und die vier Teogochi gehen nachsehen, wer da an der Brücke atmet. Nach dem letzten Bild genügt ein Knopf, und ihr spielt in genau diesem Land. Die Folge gibt es auf Polnisch und Englisch, sie läuft auch auf dem Handy, und in der eigenen Kathedrale lässt sie sich als Video speichern, quer oder hochkant."
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "🎁 TeoQuest: łupy, nowe stworki i Mgła Wraca",
     "desc": "Uwolnione wyspy mają po co wzywać z powrotem. Mgła Wraca na nie na poziomach od 1 do 10, z innymi zasadami, a z wrogów wypadają talizmany, które widać przy postaci, materiały do ulepszeń i czasem GRV. Bossowie skrywają cztery nowe stworki do grania: Kamyka, Szept, Mgiełkę i Kota Tancerza, każdego z własnymi ruchami. Drzewko umiejętności urosło do 18 węzłów na stworka. Kolejne talizmany może projektować Stado Katedry, a o każdym decyduje Suweren.",
     "en": {
