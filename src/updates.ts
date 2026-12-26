@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "🐚 TeoQuest: Kino, w którym odcinki pisze Stado",
+    "desc": "Na ekranie tytułowym TeoQuest jest teraz Kino. Do „Kto zgasił polanę?” dołączył odcinek „Muszla, która kłamie”, nakręcony na Perłowej Rafie. Kolejne piszą TeOgochi z lokalnych modeli: podają, kto mówi, gdzie i co, od razu po polsku i po angielsku, a kamerę, światło i dźwięk układa silnik gry. O tym, co trafi do Kina, decyduje Suweren.",
+    "en": {
+      "title": "🐚 TeoQuest: a cinema where the Flock writes the episodes",
+      "desc": "The TeoQuest title screen now has a Cinema. “Who put out the meadow?” is joined by “The Shell That Lies”, shot on the Pearl Reef. The next ones are written by the Teogochi on local models: they decide who speaks, where and what, in Polish and English from the start, while the game engine directs the camera, light and sound. What reaches the Cinema is up to the Sovereign."
+    },
+    "de": {
+      "title": "🐚 TeoQuest: ein Kino, für das der Schwarm die Folgen schreibt",
+      "desc": "Auf dem Titelbild von TeoQuest gibt es jetzt ein Kino. Zu „Wer hat die Lichtung ausgemacht?“ kommt „Die Muschel, die lügt“, gedreht am Perlenriff. Die nächsten Folgen schreiben die Teogochi mit lokalen Modellen: Sie legen fest, wer wo was sagt, von Anfang an auf Polnisch und Englisch, und die Spiel-Engine führt Kamera, Licht und Ton. Was ins Kino kommt, entscheidet der Souverän."
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "🎬 TeoQuest: tryb kinowy i odcinek „Kto zgasił polanę?”",
     "desc": "TeoQuest ma swoje kino. Czterdzieści trzy sekundy gra sam silnik gry: ta sama polana, ta sama mgła i głosy z Doliny Dźwięków. Pogodny poranek gaśnie, a czwórka Teogochi idzie sprawdzić, kto oddycha przy moście. Po ostatniej klatce wystarczy jeden przycisk i gracie w tej samej krainie. Odcinek jest po polsku i po angielsku, działa też na telefonie, a we własnej Katedrze można go zapisać jako wideo, poziome albo pionowe.",
     "en": {
