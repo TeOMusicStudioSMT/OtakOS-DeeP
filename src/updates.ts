@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-27",
     "sector": "web",
+    "title": "🎼 TeoQuest: Joanna gra w zwiastunie, a talizmany ruszają w drogę",
+    "desc": "Zwiastun serialu ma nową ścieżkę. Muzykę skomponowała Joanna, TeOgochi od muzyki, a opowiada Latarnik z Głosów Stada, po polsku i po angielsku. Jedno i drugie powstało na komputerze Suwerena. W grze portale przenoszą teraz także talizmany, które stworki mają na sobie. Po drugiej stronie, w Teterhii i w Pokojach, każdy wzmacnia stworka, do którego pasuje, a im rzadszy, tym mocniej.",
+    "en": {
+      "title": "🎼 TeoQuest: Joanna scores the trailer, and talismans hit the road",
+      "desc": "The trailer for the series has a new soundtrack. Joanna, the Flock’s music TeOgochi, composed the score, and the Lamplighter from the Voices of the Flock tells the story in Polish and in English. Both were made on the Sovereign’s own computer. In the game, portals now also carry the talismans your creatures are wearing. On the other side, in Teterhia and in the Rooms, each one strengthens the creature it suits, and rarer ones do more."
+    },
+    "de": {
+      "title": "🎼 TeoQuest: Joanna spielt im Trailer, und Talismane gehen auf Reisen",
+      "desc": "Der Trailer zur Serie hat eine neue Tonspur. Die Musik komponierte Joanna, die Musik-TeOgochi der Schar, und der Laternenwärter aus den Stimmen der Schar erzählt auf Polnisch und Englisch. Beides entstand auf dem Computer des Souveräns. Im Spiel nehmen Portale jetzt auch die Talismane mit, die eure Wesen tragen. Auf der anderen Seite, in Teterhia und in den Räumen, stärkt jeder das Wesen, zu dem er passt, und je seltener er ist, desto mehr."
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "sector": "web",
     "title": "🏝️ TeoQuest: Wyspa Dnia, którą wymyśla Stado",
     "desc": "Na Mapie Wysp pojawiło się nowe miejsce. Wyspa Dnia wynurza się z mgły na jeden dzień i zawsze czegoś jej brakuje. Legenda na kamieniu mówi, w jakiej kolejności zapalić trzy latarnie, a na końcu czeka odbicie dawnego Strażnika. Historię, nazwy i wrogów wymyślają TeOgochi na modelach działających w Katedrze. Mapę układa gra i sama ją przechodzi, zanim ktokolwiek zobaczy wyspę. Potem decyduje Suweren. Pierwsza, „Wyspa bez cienia”, już czeka.",
     "en": {
