@@ -37,6 +37,20 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2026-12-27",
+    "sector": "web",
+    "title": "🏝️ TeoQuest: Wyspa Dnia, którą wymyśla Stado",
+    "desc": "Na Mapie Wysp pojawiło się nowe miejsce. Wyspa Dnia wynurza się z mgły na jeden dzień i zawsze czegoś jej brakuje. Legenda na kamieniu mówi, w jakiej kolejności zapalić trzy latarnie, a na końcu czeka odbicie dawnego Strażnika. Historię, nazwy i wrogów wymyślają TeOgochi na modelach działających w Katedrze. Mapę układa gra i sama ją przechodzi, zanim ktokolwiek zobaczy wyspę. Potem decyduje Suweren. Pierwsza, „Wyspa bez cienia”, już czeka.",
+    "en": {
+      "title": "🏝️ TeoQuest: the Isle of the Day, invented by the Flock",
+      "desc": "There is a new place on the Map of the Isles. The Isle of the Day rises from the mist for a single day, and something is always missing from it. A legend carved in stone tells you the order in which to light three lanterns, and at the end an echo of a former Guardian waits. TeOgochi invent the story, the names and the enemies on models running inside the Cathedral. The game lays out the map and walks through it by itself before anyone sees the isle. Then the Sovereign decides. The first one, “The Isle Without a Shadow”, is already waiting."
+    },
+    "de": {
+      "title": "🏝️ TeoQuest: die Insel des Tages, erdacht von der Schar",
+      "desc": "Auf der Karte der Inseln gibt es einen neuen Ort. Die Insel des Tages taucht für einen einzigen Tag aus dem Nebel auf, und immer fehlt ihr etwas. Eine Legende auf einem Stein verrät, in welcher Reihenfolge drei Laternen angezündet werden, und am Ende wartet das Spiegelbild eines früheren Wächters. Geschichte, Namen und Gegner erfinden die TeOgochi mit Modellen, die in der Kathedrale laufen. Die Karte legt das Spiel an und läuft sie selbst ab, bevor jemand die Insel sieht. Danach entscheidet der Souverän. Die erste, „Die Insel ohne Schatten“, wartet schon."
+    }
+  },
+  {
     "date": "2026-12-26",
     "sector": "web",
     "title": "🎵 TeoQuest: mgła zaczyna śpiewać, a relikty działają w innych grach",
