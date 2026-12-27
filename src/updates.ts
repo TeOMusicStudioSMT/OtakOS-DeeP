@@ -39,6 +39,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2026-12-26",
     "sector": "web",
+    "title": "🎵 TeoQuest: mgła zaczyna śpiewać, a relikty działają w innych grach",
+    "desc": "Mgła Wraca ma dwie nowe zasady na wyższych poziomach. Śpiewna podaje ciąg znaków i cała drużyna musi odpowiedzieć ruchami w tej samej kolejności. Płocha każe uskakiwać każdemu stworkowi osobno, klawiszami 1–4 albo portretami. Relikty zabrane portalem dają teraz moc po drugiej stronie: w Teterhii dodatkowy kamień i szybszy bieg, w Pokojach dalszy szept skarbów i wybaczone pomyłki przy kulach. Wracają, kiedy drużyna je zabierze.",
+    "en": {
+      "title": "🎵 TeoQuest: the mist starts to sing, and relics work in other games",
+      "desc": "The Mist Returns has two new rules on its higher levels. Singing mist shows a row of signs, and the whole party has to answer with moves in the same order. Restless mist makes each creature dodge on its own, with keys 1–4 or the portraits. Relics carried through a portal now have power on the other side: extra stone and faster running in Teterhia, treasure whispers from farther away and forgiven mistakes with the orbs in the Rooms. The power leaves when the party takes them back."
+    },
+    "de": {
+      "title": "🎵 TeoQuest: Der Nebel beginnt zu singen, und Relikte wirken in anderen Spielen",
+      "desc": "„Der Nebel kehrt zurück“ hat auf den höheren Stufen zwei neue Regeln. Der singende Nebel zeigt eine Reihe von Zeichen, und die ganze Gruppe muss mit Zügen in derselben Reihenfolge antworten. Beim unruhigen Nebel weicht jedes Wesen einzeln aus, mit den Tasten 1–4 oder über die Porträts. Relikte, die durch ein Portal gehen, haben jetzt auch drüben Kraft: zusätzlichen Stein und schnelleres Laufen in Teterhia, Schatzgeflüster aus größerer Entfernung und verziehene Fehler bei den Kugeln in den Räumen. Nimmt die Gruppe sie zurück, endet die Wirkung."
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "sector": "web",
     "title": "📚 TeoQuest: każda kraina dostaje swój serial",
     "desc": "Kino TeoQuest wchodzi do środka gry. Najpierw krótki film opowiada, jak zasnęła kraina, potem jest walka, odcinek, następna walka i następny odcinek. Pierwszy film, „Nikt go nie odwołał”, mówi, dlaczego na moście Polany ktoś stoi do dziś. Dalsze piszą TeOgochi i muszą trzymać się wspólnej historii, a Joanna komponuje do każdego osobną muzykę. Wszystko po polsku i po angielsku, a każdy odcinek można pominąć.",
     "en": {
