@@ -34,16 +34,18 @@ const TEKST = {
 };
 
 type Kreska = { kolor: string; grubosc: number; punkty: [number, number][] };
+interface FilmWpisu { id: string; tytul: string; url: string; okladka: string | null }
 interface WpisKsiegi {
     id: string; kiedy: string; tekst: string; nick: string; adres: string;
     slowo: { tekst: string } | null; przeklad: { tekst: string; slowo: string | null } | null; zdjecie: { url: string } | null; ilustracja: { url: string; styl: string | null } | null; nagranie: { url: string } | null;
-    filmy: { id: string; tytul: string; url: string; okladka: string | null }[];
+    filmy: (FilmWpisu & { en: FilmWpisu | null })[];
     rysunki: { id: string; tytul: string | null; klatki: Kreska[][] }[];
 }
 
 const PAMIEC = 'otakos_zywa_ksiega_otwarta';
 const KOLOR = /^#[0-9a-f]{6}$/i;
 const sciezka = (x: unknown) => (typeof x === 'string' && /^\/wizytowka\/ksiega\/k-\d{8}-[0-9a-f]{6}\/(zdjecie\.jpg|ilustracja\.png|nagranie\.mp4|film-[0-9a-f]{8}\.(?:mp4|jpg))(\?v=[\w%.:-]*)?$/.test(x) ? x : null);
+const filmWpisu = (f: any, adres: string): FilmWpisu | null => { const url = sciezka(f?.url), okladka = sciezka(f?.okladka); return url ? { id: String(f?.id ?? ''), tytul: typeof f?.tytul === 'string' ? f.tytul.slice(0, 120) : '', url: `${adres}${url}`, okladka: okladka && `${adres}${okladka}` } : null; };
 /** Wpis z cudzej Katedry — tylko pola, które znamy, adresy plików tylko z jej własnego tunelu. */
 function oczyscWpis(x: any, nick: string, adres: string): WpisKsiegi | null {
     if (!x || typeof x.id !== 'string' || !/^k-\d{8}-[0-9a-f]{6}$/.test(x.id) || typeof x.tekst !== 'string' || !x.tekst.trim()) return null;
@@ -56,7 +58,7 @@ function oczyscWpis(x: any, nick: string, adres: string): WpisKsiegi | null {
             ? { tekst: x.przeklad.en.tekst.slice(0, 4000), slowo: typeof x.przeklad.en.slowo === 'string' ? x.przeklad.en.slowo.slice(0, 900) : null } : null,
         zdjecie: fot ? { url: `${adres}${fot}` } : null,
         ilustracja: il ? { url: `${adres}${il}`, styl: typeof x.ilustracja?.styl === 'string' ? x.ilustracja.styl.slice(0, 60) : null } : null, nagranie: nag ? { url: `${adres}${nag}` } : null,
-        filmy: (Array.isArray(x.filmy) ? x.filmy : []).slice(0, 6).map((f: any) => ({ id: String(f?.id ?? ''), tytul: typeof f?.tytul === 'string' ? f.tytul.slice(0, 120) : '', url: sciezka(f?.url), okladka: sciezka(f?.okladka) })).filter((f: { url: string | null }) => f.url).map((f: { id: string; tytul: string; url: string | null; okladka: string | null }) => ({ ...f, url: `${adres}${f.url}`, okladka: f.okladka && `${adres}${f.okladka}` })),
+        filmy: (Array.isArray(x.filmy) ? x.filmy : []).slice(0, 6).flatMap((f: any) => { const g = filmWpisu(f, adres); return g ? [{ ...g, en: f?.jezyk === 'en' ? null : filmWpisu(f?.wersje?.en, adres) }] : []; }),
         rysunki: (Array.isArray(x.rysunki) ? x.rysunki : []).slice(0, 6).map((r: any) => ({
             id: String(r?.id ?? ''), tytul: typeof r?.tytul === 'string' ? r.tytul.slice(0, 80) : null,
             klatki: (Array.isArray(r?.klatki) ? r.klatki : []).slice(0, 3).map((k: any) => (Array.isArray(k) ? k : []).slice(0, 400).map((s: any) => ({
@@ -150,7 +152,7 @@ export const ZywaKsiegaKatedr: React.FC<{ lang: Lang; kawaii?: boolean }> = ({ l
                             </>; })()}
                             <div className="clear-both" />
                             {w.nagranie && <video src={w.nagranie.url} controls preload="metadata" className="mt-3 max-h-80 w-full rounded-lg border-2 border-[#5c3a21] bg-black" />}
-                            {w.filmy.length > 0 && <div className={`mt-3 grid gap-3 ${w.filmy.length > 1 ? 'sm:grid-cols-2' : ''}`}>{w.filmy.map((f) => (
+                            {w.filmy.length > 0 && <div className={`mt-3 grid gap-3 ${w.filmy.length > 1 ? 'sm:grid-cols-2' : ''}`}>{w.filmy.map((o) => (lang !== 'pl' && !oryginaly[w.id] && o.en) || o).map((f) => (
                                 <figure key={f.id} className="overflow-hidden rounded-lg border-2 border-[#5c3a21] bg-black"><video src={f.url} poster={f.okladka ?? undefined} controls preload="metadata" playsInline className="aspect-video w-full" /><figcaption className="bg-[#2a1a0e] px-2 py-1 text-xs text-amber-200">🎬 {f.tytul}</figcaption></figure>
                             ))}</div>}
                             {(w.slowo || w.ilustracja) && <div className="mt-3 grid gap-3 sm:grid-cols-2">
