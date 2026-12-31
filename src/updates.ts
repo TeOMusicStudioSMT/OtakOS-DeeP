@@ -37,6 +37,20 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2026-12-31",
+    "sector": "web",
+    "title": "📎 Złota Pauza: nowa gra na Drzewie i pierwszy pełny film 3D",
+    "desc": "Na Drzewie Gier wyrósł nowy pień. W „Złotej Pauzie” Robot goni Pętlę Zadań po warsztacie i wystrzeliwuje ją pułapką, a potem trzeba puścić klawisze i nic nie robić. Z każdej partii gra składa krótki film. Skąd wziął się Robot, opowiada „Ostatni spinacz”: niecałe dwie minuty w 3D, zrobione w całości w Katedrze, po polsku i po angielsku.",
+    "en": {
+      "title": "📎 The Golden Pause: a new game on the Tree and our first full 3D film",
+      "desc": "A new trunk has grown on the Tree of Games. In The Golden Pause a Robot chases the Task Loop around the workshop and launches it with a trap; then you have to let go of the keys and do nothing. The game turns every round into a short film. Where the Robot comes from is told in “The Last Paperclip”: just under two minutes of 3D, made entirely in the Cathedral, in Polish and English."
+    },
+    "de": {
+      "title": "📎 Die goldene Pause: ein neues Spiel am Baum und unser erster ganzer 3D-Film",
+      "desc": "Am Baum der Spiele ist ein neuer Stamm gewachsen. In „Die goldene Pause“ jagt ein Roboter die Aufgabenschleife durch die Werkstatt und schleudert sie mit einer Falle hoch; danach heißt es Tasten loslassen und nichts tun. Aus jeder Partie macht das Spiel einen kurzen Film. Woher der Roboter kommt, erzählt „Die letzte Büroklammer“: knapp zwei Minuten 3D, ganz in der Kathedrale entstanden, auf Polnisch und Englisch."
+    }
+  },
+  {
     "date": "2026-12-27",
     "sector": "web",
     "title": "🎼 TeoQuest: Joanna gra w zwiastunie, a talizmany ruszają w drogę",
