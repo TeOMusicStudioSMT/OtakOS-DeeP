@@ -37,6 +37,16 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2027-01-01",
+    "sector": "web",
+    "title": "🧲 Złota Pauza, Etap 2: Skrzynka wynalazcy",
+    "desc": "Do sprężyny dołączyły magnes, katapulta i zapadnia. Na partię bierzesz jedną pułapkę albo dwie, a postawione blisko siebie działają razem. Uważaj przy tym na niebo, bo czasem spada z niego skrzynia. Na Drzewie Gier gałąź Skrzynki prowadzi prosto do wyboru pułapek.",
+    "en": {
+      "title": "🧲 The Golden Pause, Stage 2: The Inventor’s Box",
+      "desc": "The spring is joined by a magnet, a catapult and a trapdoor. You take one trap or two into each round, and two placed close together work as one. Keep an eye on the sky, because now and then a crate falls out of it. On the Tree of Games, the Inventor’s Box branch leads straight to the trap selection."
+    }
+  },
+  {
     "date": "2026-12-31",
     "sector": "web",
     "title": "📎 Złota Pauza: nowa gra na Drzewie i pierwszy pełny film 3D",
