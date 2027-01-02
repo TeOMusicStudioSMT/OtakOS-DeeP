@@ -39,6 +39,16 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2027-01-02",
     "sector": "web",
+    "title": "🖐️ Złota Pauza: każda partia ma swój odcisk",
+    "desc": "Po wygranej gra rysuje wzór, którego nie ma nikt inny. Na tarczy widać całą partię: pułapki, pudła, wpadki i trzy pieczęcie, a rozety mają barwy pięter, na których padły. Właściciel Katedry widzi też, czy jego most odtworzył partię i dostał ten sam wynik. To pierwszy krok do rzeczy, które Stado będzie tworzyć z Twojej gry.",
+    "en": {
+      "title": "🖐️ The Golden Pause: every game leaves an imprint",
+      "desc": "After a win the game draws a pattern nobody else has. Its dial shows the whole game: traps, misses, mishaps and the three seals, and the rosettes take the colours of the levels where the seals fell. Cathedral owners also see whether their own bridge replayed the game and got the same result. It is the first step towards things the Flock will one day make from your games."
+    }
+  },
+  {
+    "date": "2027-01-02",
+    "sector": "web",
     "title": "💣 Złota Pauza: zabawki w Kanionie",
     "desc": "Do Kanionu 0.00G zabierasz sprężynę i jedną zabawkę. Magnes ściąga Pętlę nawet z sąsiedniego piętra. Na katapulcie kulą armatnią jest Robot, który ląduje prosto na niej. Zapadnia łapie ją w pół skoku, a dla Robota bywa skrótem w dół.",
     "en": {
