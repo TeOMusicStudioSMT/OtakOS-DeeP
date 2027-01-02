@@ -39,6 +39,16 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2027-01-02",
     "sector": "web",
+    "title": "💣 Złota Pauza: zabawki w Kanionie",
+    "desc": "Do Kanionu 0.00G zabierasz sprężynę i jedną zabawkę. Magnes ściąga Pętlę nawet z sąsiedniego piętra. Na katapulcie kulą armatnią jest Robot, który ląduje prosto na niej. Zapadnia łapie ją w pół skoku, a dla Robota bywa skrótem w dół.",
+    "en": {
+      "title": "💣 The Golden Pause: toys in the Canyon",
+      "desc": "You take the spring and one toy into Canyon 0.00G. The magnet pulls the Loop in, even from the next level. On the catapult the Robot is the cannonball and lands right on top of her. The trapdoor catches her in mid-air, and for the Robot it can be a shortcut down."
+    }
+  },
+  {
+    "date": "2027-01-02",
+    "sector": "web",
     "title": "🏜️ Złota Pauza, Etap 3: Kanion 0.00G",
     "desc": "Pętla przeniosła się na dryfujące skały i skacze z jednej na drugą. Gdy robi się gorąco, ucieka na inne piętro. Żeby ją dogonić, stań na własnej sprężynie i odpal, bo w kanionie to jest winda. W warsztacie możesz teraz wybrać, która z dwóch postawionych pułapek odpali.",
     "en": {
