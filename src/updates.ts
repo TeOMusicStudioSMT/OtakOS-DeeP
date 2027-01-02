@@ -37,6 +37,16 @@ export const SECTORS: Sector[] = [
 /** Najnowsze NA GÓRZE. */
 export const UPDATES: UpdateEntry[] = [
   {
+    "date": "2027-01-02",
+    "sector": "web",
+    "title": "🏜️ Złota Pauza, Etap 3: Kanion 0.00G",
+    "desc": "Pętla przeniosła się na dryfujące skały i skacze z jednej na drugą. Gdy robi się gorąco, ucieka na inne piętro. Żeby ją dogonić, stań na własnej sprężynie i odpal, bo w kanionie to jest winda. W warsztacie możesz teraz wybrać, która z dwóch postawionych pułapek odpali.",
+    "en": {
+      "title": "🏜️ The Golden Pause, Stage 3: Canyon 0.00G",
+      "desc": "The Loop has moved out onto drifting rocks and hops from one to the next. When things get hot, she flees to another level. To catch up, stand on your own spring and fire, because in the canyon it is a lift. Back in the workshop, you can now choose which of your two placed traps goes off."
+    }
+  },
+  {
     "date": "2027-01-01",
     "sector": "web",
     "title": "🧲 Złota Pauza, Etap 2: Skrzynka wynalazcy",
