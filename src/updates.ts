@@ -39,6 +39,16 @@ export const UPDATES: UpdateEntry[] = [
   {
     "date": "2027-01-02",
     "sector": "web",
+    "title": "📎 Złota Pauza: Stado robi rzeczy z Twoich partii",
+    "desc": "Właściciel Katedry może oddać wygraną partię swojemu Stadu. Z pułapek, pudeł i wpadek powstaje jedna rzecz, na przykład dzwonek ze śladem małego czerwonego buta. Nazwę i krótką historię wymyśla Pionek, maluje ją Paleta, a wszystko liczy się na komputerze właściciela. Rzecz rodzi się dopiero po jego zgodzie i trafia do podpisanej księgi. Nic nie kosztuje, bo ceną jest wygrana partia.",
+    "en": {
+      "title": "📎 The Golden Pause: the Flock makes things from your games",
+      "desc": "Cathedral owners can hand a won game to their Flock. Traps, misses and mishaps turn into a single object, such as a bell with a small red boot mark. Pionek comes up with its name and short story, Paleta paints it, and all of it runs on the owner's computer. The object is born only once the owner agrees, and then it goes into a signed ledger. It costs nothing, because the price is a won game."
+    }
+  },
+  {
+    "date": "2027-01-02",
+    "sector": "web",
     "title": "🖐️ Złota Pauza: każda partia ma swój odcisk",
     "desc": "Po wygranej gra rysuje wzór, którego nie ma nikt inny. Na tarczy widać całą partię: pułapki, pudła, wpadki i trzy pieczęcie, a rozety mają barwy pięter, na których padły. Właściciel Katedry widzi też, czy jego most odtworzył partię i dostał ten sam wynik. To pierwszy krok do rzeczy, które Stado będzie tworzyć z Twojej gry.",
     "en": {
